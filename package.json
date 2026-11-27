@@ -1,7 +1,7 @@
 {
   "name": "@ethengod/desktop-ui-kit",
   "version": "0.1.0",
-  "description": "ChatGPT Launcher 与 AudioSwitch 共用的 React 桌面界面组件",
+  "description": "桌面设置页的 React 组件库，提供灰蓝和岩灰靛蓝两套外观。",
   "private": true,
   "type": "module",
   "license": "GPL-3.0-only",

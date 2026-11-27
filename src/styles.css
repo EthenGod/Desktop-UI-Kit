@@ -77,7 +77,7 @@
   color-scheme: dark;
   --dk-solid-ink: var(--gray-1);
 }
-:where([data-dk-theme="audio"]) {
+:where([data-dk-theme="slate-indigo"], [data-dk-theme="audio"]) {
   --dk-bg: var(--slate-1);
   --dk-surface: var(--slate-2);
   --dk-subtle: var(--slate-3);
@@ -440,13 +440,13 @@
 @keyframes dk-pulse { from { opacity: .65; } }
 
 @media (max-width: 650px) {
-  :where([data-dk-theme="audio"]) { --dk-row-inset: 14px; --dk-row-gap: 12px; }
+  :where([data-dk-theme="slate-indigo"], [data-dk-theme="audio"]) { --dk-row-inset: 14px; --dk-row-gap: 12px; }
 }
 @media (max-width: 540px) {
   :where(:root, [data-dk-theme]) { --dk-row-gap: 12px; }
 }
 @media (max-width: 360px) {
-  :where(:root:not([data-dk-theme="audio"]), [data-dk-theme="launcher"]) { --dk-row-inset: 12px; }
+  :where(:root:not([data-dk-theme="slate-indigo"], [data-dk-theme="audio"]), [data-dk-theme="gray-blue"], [data-dk-theme="launcher"]) { --dk-row-inset: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   :is(.dk-button, .dk-switch, .dk-thumb, .dk-segments span, .dk-dialog, .dk-backdrop, .dk-tooltip) { transition: none !important; }

@@ -1,6 +1,6 @@
 # 第三方来源与许可
 
-本库沿用两个源项目的 GPL-3.0-only 许可。以下第三方部分保留各自的 MIT 许可。
+本库采用 GPL-3.0-only 许可。以下第三方部分各自采用 MIT 许可。
 
 ## Radix Colors
 
@@ -56,7 +56,7 @@ SOFTWARE.
 
 ## shadcn/ui
 
-AudioSwitch 的按钮、开关和抽屉参考了 shadcn/ui 的 Base Nova 组件。原项目记录了对应的 registry 条目。[AudioSwitch 第三方说明](https://github.com/EthenGod/AudioSwitch/blob/effe62282c219a64432daeeecff3e2bb578ea170/frontend/THIRD-PARTY.md)
+按钮、开关和抽屉的样式参考了 shadcn/ui 的 Base Nova 组件。
 
 MIT License
 

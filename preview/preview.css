@@ -68,7 +68,7 @@
 .catalog-form-footer,
 .catalog-message,
 .catalog-list-header,
-.catalog-devices,
+.catalog-list-body,
 .catalog-colors {
   padding-inline: var(--dk-row-inset, 16px);
 }
@@ -105,23 +105,23 @@
   border-block-end: 1px solid var(--dk-border);
 }
 
-.catalog-devices {
+.catalog-list-body {
   padding-block: 8px;
 }
 
-.catalog-devices .dk-skeleton {
+.catalog-list-body .dk-skeleton {
   box-sizing: border-box;
   min-block-size: 10rem;
   padding-block: 16px;
 }
 
-.catalog-device-list {
+.catalog-entry-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.catalog-device-list li,
+.catalog-entry-list li,
 .catalog-details > div {
   display: flex;
   justify-content: space-between;
@@ -130,17 +130,17 @@
   padding-block: 8px;
 }
 
-.catalog-device-list li {
+.catalog-entry-list li {
   padding-inline: 3px 9px;
 }
 
-.catalog-device-list li + li,
+.catalog-entry-list li + li,
 .catalog-details > div + div {
   border-block-start: 1px solid var(--dk-border);
 }
 
-.catalog-device-list small,
-.catalog-device-status {
+.catalog-entry-list small,
+.catalog-entry-status {
   display: block;
   font-size: var(--dk-caption);
   color: var(--dk-muted);

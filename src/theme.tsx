@@ -6,7 +6,7 @@ import {
   type ComponentPropsWithoutRef,
 } from 'react'
 
-export type DesktopTheme = 'launcher' | 'audio'
+export type DesktopTheme = 'gray-blue' | 'slate-indigo' | 'launcher' | 'audio'
 export type ColorMode = 'system' | 'light' | 'dark'
 
 export type ThemeProps = ComponentPropsWithoutRef<'div'> & {

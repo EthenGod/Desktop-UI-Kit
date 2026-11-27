@@ -9,20 +9,20 @@ import '../src/styles.css'
 import './preview.css'
 
 const themes = [
-  { value: 'launcher', label: 'Launcher' },
-  { value: 'audio', label: 'AudioSwitch' },
+  { value: 'gray-blue', label: '灰蓝' },
+  { value: 'slate-indigo', label: '岩灰靛蓝' },
 ] as const
 const modes = [
   { value: 'system', label: '随系统' },
   { value: 'light', label: '浅色' },
   { value: 'dark', label: '深色' },
 ] as const
-const devices = [
-  { id: 'speakers', name: '内置扬声器', connection: '内置声卡', online: true },
-  { id: 'headphones', name: '监听耳机', connection: 'USB', online: true },
-  { id: 'display', name: '显示器扬声器', connection: 'HDMI', online: true },
-  { id: 'dock', name: '扩展坞音频', connection: 'USB-C', online: true },
-  { id: 'wireless', name: '无线耳机', connection: '蓝牙', online: false },
+const groups = [
+  { id: 'forms', name: '表单', detail: '输入框与选择框', available: true },
+  { id: 'actions', name: '操作', detail: '按钮与开关', available: true },
+  { id: 'feedback', name: '反馈', detail: '标记与通知', available: true },
+  { id: 'overlays', name: '浮层', detail: '弹窗与抽屉', available: true },
+  { id: 'custom', name: '自定义', detail: '尚未添加组件', available: false },
 ]
 const colors = [
   { label: '背景', token: '--dk-bg' },
@@ -30,14 +30,14 @@ const colors = [
   { label: '选中背景', token: '--dk-accent-bg' },
   { label: '主按钮', token: '--dk-solid' },
 ]
-const initialSettings = { startOnLogin: true, interval: '30', output: 'system' }
+const initialSettings = { showDetails: true, interval: '30', group: 'forms' }
 type Settings = typeof initialSettings
 
 function SettingsForm({ saved, onSave }: { saved: Settings; onSave: (settings: Settings) => void }) {
   const [draft, setDraft] = useState(saved)
   const [message, setMessage] = useState('')
-  const dirty = draft.startOnLogin !== saved.startOnLogin
-    || draft.interval !== saved.interval || draft.output !== saved.output
+  const dirty = draft.showDetails !== saved.showDetails
+    || draft.interval !== saved.interval || draft.group !== saved.group
   const invalid = !/^[1-9]\d*$/.test(draft.interval) || Number(draft.interval) > 60
 
   function edit(changes: Partial<Settings>) {
@@ -60,22 +60,21 @@ function SettingsForm({ saved, onSave }: { saved: Settings; onSave: (settings: S
   return (
     <Panel title="设置表单">
       <form onSubmit={save}>
-        <SettingRow title="登录时启动">
-          <Switch label="登录时启动" checked={draft.startOnLogin}
-            onCheckedChange={checked => edit({ startOnLogin: checked })} />
+        <SettingRow title="显示分组说明">
+          <Switch label="显示分组说明" checked={draft.showDetails}
+            onCheckedChange={checked => edit({ showDetails: checked })} />
         </SettingRow>
-        <SettingRow title="蓝牙自动切换" description="需要先连接蓝牙设备。">
-          <Switch label="蓝牙自动切换" disabled />
+        <SettingRow title="共享设置" description="当前示例仅保存在本页。">
+          <Switch label="共享设置" disabled />
         </SettingRow>
         <div className="catalog-fields">
-          <TextField label="检查间隔（秒）" value={draft.interval} inputMode="numeric"
+          <TextField label="刷新间隔（秒）" value={draft.interval} inputMode="numeric"
             autoComplete="off" onChange={event => edit({ interval: event.target.value })}
             error={invalid ? '请输入 1 至 60 之间的整数。' : undefined} />
-          <SelectField label="输出设备" value={draft.output}
-            onChange={event => edit({ output: event.target.value })}>
-            <option value="system">系统默认</option>
-            {devices.map(device => (
-              <option key={device.id} value={device.id} disabled={!device.online}>{device.name}</option>
+          <SelectField label="默认分组" value={draft.group}
+            onChange={event => edit({ group: event.target.value })}>
+            {groups.map(group => (
+              <option key={group.id} value={group.id} disabled={!group.available}>{group.name}</option>
             ))}
           </SelectField>
         </div>
@@ -98,30 +97,29 @@ function SettingsForm({ saved, onSave }: { saved: Settings; onSave: (settings: S
   )
 }
 
-function DeviceList({ output }: { output: string }) {
+function GroupList({ selected, showDetails }: { selected: string; showDetails: boolean }) {
   const [loading, setLoading] = useState(false)
-  const active = output === 'system' ? 'speakers' : output
 
   return (
     <Panel title="列表与加载">
       <div className="catalog-list-header">
-        <span>示例输出设备</span>
-        <Tooltip label="切换设备列表与加载骨架">
+        <span>组件分组</span>
+        <Tooltip label="切换分组列表与加载骨架">
           <Button size="small" aria-pressed={loading} onClick={() => setLoading(value => !value)}>
-            {loading ? '显示设备' : '预览加载'}
+            {loading ? '显示列表' : '预览加载'}
           </Button>
         </Tooltip>
       </div>
-      <div className="catalog-devices">
-        {loading ? <Skeleton label="正在加载设备" rows={4} /> : (
-          <ScrollArea label="示例设备列表">
-            <ul className="catalog-device-list">
-              {devices.map(device => (
-                <li key={device.id}>
-                  <div><span>{device.name}</span><small>{device.connection}</small></div>
-                  {device.id === active
-                    ? <Badge tone="success">使用中</Badge>
-                    : <span className="catalog-device-status">{device.online ? '可用' : '未连接'}</span>}
+      <div className="catalog-list-body">
+        {loading ? <Skeleton label="正在加载分组" rows={4} /> : (
+          <ScrollArea label="组件分组列表">
+            <ul className="catalog-entry-list">
+              {groups.map(group => (
+                <li key={group.id}>
+                  <div><span>{group.name}</span>{showDetails && <small>{group.detail}</small>}</div>
+                  {group.id === selected
+                    ? <Badge tone="success">默认</Badge>
+                    : <span className="catalog-entry-status">{group.available ? '可选' : '暂不可用'}</span>}
                 </li>
               ))}
             </ul>
@@ -133,11 +131,11 @@ function DeviceList({ output }: { output: string }) {
 }
 
 function Preview() {
-  const [theme, setTheme] = useState<DesktopTheme>('launcher')
+  const [theme, setTheme] = useState<DesktopTheme>('gray-blue')
   const [mode, setMode] = useState<ColorMode>('system')
   const [saved, setSaved] = useState(initialSettings)
-  const isLauncher = theme === 'launcher'
-  const outputName = devices.find(device => device.id === saved.output)?.name ?? '系统默认'
+  const isGrayBlue = theme === 'gray-blue'
+  const groupName = groups.find(group => group.id === saved.group)?.name
 
   return (
     <Theme theme={theme} mode={mode}>
@@ -146,7 +144,7 @@ function Preview() {
           <header className="catalog-header">
             <div>
               <h1>Desktop UI Kit</h1>
-              <p>ChatGPT Launcher 与 AudioSwitch 的组件预览。更改仅在本页生效。</p>
+              <p>预览设置项、表单与浮层。更改仅在本页生效。</p>
             </div>
             <div className="catalog-controls">
               <SegmentedControl label="组件外观" value={theme} options={themes}
@@ -158,25 +156,25 @@ function Preview() {
 
           <div className="catalog-grid">
             <SettingsForm saved={saved} onSave={setSaved} />
-            <DeviceList output={saved.output} />
+            <GroupList selected={saved.group} showDetails={saved.showDetails} />
 
             <Panel title="弹窗与抽屉">
               <SettingRow title="设置摘要" description="查看上次保存的值。">
                 <Dialog trigger="打开弹窗" title="已保存的设置">
                   <dl className="catalog-details">
-                    <div><dt>登录时启动</dt><dd>{saved.startOnLogin ? '开启' : '关闭'}</dd></div>
-                    <div><dt>检查间隔</dt><dd>{saved.interval} 秒</dd></div>
-                    <div><dt>输出设备</dt><dd>{outputName}</dd></div>
+                    <div><dt>显示分组说明</dt><dd>{saved.showDetails ? '开启' : '关闭'}</dd></div>
+                    <div><dt>刷新间隔</dt><dd>{saved.interval} 秒</dd></div>
+                    <div><dt>默认分组</dt><dd>{groupName}</dd></div>
                   </dl>
                 </Dialog>
               </SettingRow>
               <SettingRow title="主题规格" description="查看当前外观的字体、尺寸和动效。">
                 <Dialog trigger="打开抽屉" variant="sheet" title="主题规格"
-                  description={isLauncher ? 'ChatGPT Launcher' : 'AudioSwitch'}>
+                  description={isGrayBlue ? '灰蓝' : '岩灰靛蓝'}>
                   <dl className="catalog-details">
                     <div><dt>正文字体</dt><dd>Segoe UI / Microsoft YaHei UI</dd></div>
-                    <div><dt>标题 / 正文 / 辅文</dt><dd>{isLauncher ? '24' : '20'} / 14 / 12 px</dd></div>
-                    <div><dt>设置行最小高度</dt><dd>{isLauncher ? '40' : '68'} px</dd></div>
+                    <div><dt>标题 / 正文 / 辅文</dt><dd>{isGrayBlue ? '24' : '20'} / 14 / 12 px</dd></div>
+                    <div><dt>设置行最小高度</dt><dd>{isGrayBlue ? '40' : '68'} px</dd></div>
                     <div><dt>控件 / 面板圆角</dt><dd>8 / 12 px</dd></div>
                     <div><dt>反馈 / 进入 / 退出</dt><dd>150 / 250 / 200 ms</dd></div>
                   </dl>

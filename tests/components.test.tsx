@@ -40,32 +40,32 @@ it('按钮接受键盘激活，等待时保留焦点并阻止重复操作', asyn
 
 it('开关支持空格和点击，表单收到选中的值', async () => {
   const user = userEvent.setup()
-  render(<form aria-label="偏好设置"><Switch label="自动启动" name="autostart" value="yes" /></form>)
+  render(<form aria-label="偏好设置"><Switch label="显示说明" name="showNotes" value="yes" /></form>)
   const form = screen.getByRole<HTMLFormElement>('form', { name: '偏好设置' })
-  const control = screen.getByRole('switch', { name: '自动启动', checked: false })
+  const control = screen.getByRole('switch', { name: '显示说明', checked: false })
 
   await user.tab()
   expect(document.activeElement).toBe(control)
   await user.keyboard(' ')
-  expect(screen.getByRole('switch', { name: '自动启动', checked: true })).toBe(control)
-  expect(new FormData(form).get('autostart')).toBe('yes')
+  expect(screen.getByRole('switch', { name: '显示说明', checked: true })).toBe(control)
+  expect(new FormData(form).get('showNotes')).toBe('yes')
   await user.click(control)
-  expect(screen.getByRole('switch', { name: '自动启动', checked: false })).toBe(control)
-  expect(new FormData(form).has('autostart')).toBe(false)
+  expect(screen.getByRole('switch', { name: '显示说明', checked: false })).toBe(control)
+  expect(new FormData(form).has('showNotes')).toBe(false)
 })
 
 it('禁用和等待中的开关不触发值更新，解除等待后可继续使用', async () => {
   const user = userEvent.setup()
   const onChange = vi.fn()
-  const { rerender } = render(<Switch label="自动启动" disabled onCheckedChange={onChange} />)
-  await user.click(screen.getByRole('switch', { name: '自动启动' }))
-  rerender(<Switch label="自动启动" pending onCheckedChange={onChange} />)
-  await user.click(screen.getByRole('switch', { name: '自动启动', busy: true, checked: false }))
+  const { rerender } = render(<Switch label="显示说明" disabled onCheckedChange={onChange} />)
+  await user.click(screen.getByRole('switch', { name: '显示说明' }))
+  rerender(<Switch label="显示说明" pending onCheckedChange={onChange} />)
+  await user.click(screen.getByRole('switch', { name: '显示说明', busy: true, checked: false }))
   expect(onChange).not.toHaveBeenCalled()
-  rerender(<Switch label="自动启动" onCheckedChange={onChange} />)
-  await user.click(screen.getByRole('switch', { name: '自动启动' }))
+  rerender(<Switch label="显示说明" onCheckedChange={onChange} />)
+  await user.click(screen.getByRole('switch', { name: '显示说明' }))
   expect(onChange).toHaveBeenCalledTimes(1)
-  expect(screen.getByRole('switch', { name: '自动启动', checked: true })).toBeTruthy()
+  expect(screen.getByRole('switch', { name: '显示说明', checked: true })).toBeTruthy()
 })
 
 it('输入框保留外部说明和标签，修正输入后移除错误状态', async () => {
@@ -73,18 +73,18 @@ it('输入框保留外部说明和标签，修正输入后移除错误状态', a
   function NameField() {
     const [value, setValue] = useState('')
     return <>
-      <p id="public-hint">名称会显示在设备列表中。</p>
+      <p id="public-hint">名称会显示在分组列表中。</p>
       <TextField label="显示名称" description="最多两个字。" aria-describedby="public-hint"
         value={value} onChange={event => setValue(event.target.value)}
         error={value.length > 2 ? '名称过长。' : undefined} />
     </>
   }
   render(<NameField />)
-  const description = '名称会显示在设备列表中。 最多两个字。'
+  const description = '名称会显示在分组列表中。 最多两个字。'
   const field = screen.getByRole('textbox', { name: '显示名称', description })
   await user.click(screen.getByText('显示名称'))
   expect(document.activeElement).toBe(field)
-  await user.keyboard('耳机一')
+  await user.keyboard('示例一')
   expect(screen.getByRole('textbox', { name: '显示名称', description: description + ' 名称过长。' })).toBe(field)
   expect(field.getAttribute('aria-invalid')).toBe('true')
   await user.keyboard('{Backspace}')
@@ -96,13 +96,13 @@ it('输入框保留外部说明和标签，修正输入后移除错误状态', a
 it('原生选择框按标签可访问，并通知使用方选择结果', async () => {
   const user = userEvent.setup()
   const onSelect = vi.fn()
-  render(<SelectField label="输出设备" defaultValue="system" onChange={event => onSelect(event.target.value)}>
-    <option value="system">系统默认</option>
-    <option value="headphones">耳机</option>
+  render(<SelectField label="默认分组" defaultValue="system" onChange={event => onSelect(event.target.value)}>
+    <option value="system">概览</option>
+    <option value="forms">表单</option>
   </SelectField>)
-  await user.selectOptions(screen.getByRole('combobox', { name: '输出设备' }), 'headphones')
-  expect(onSelect).toHaveBeenCalledWith('headphones')
-  expect(screen.getByRole('option', { name: '耳机', selected: true })).toBeTruthy()
+  await user.selectOptions(screen.getByRole('combobox', { name: '默认分组' }), 'forms')
+  expect(onSelect).toHaveBeenCalledWith('forms')
+  expect(screen.getByRole('option', { name: '表单', selected: true })).toBeTruthy()
 })
 
 it('分段选择用方向键跳过禁用项，两个同页分组保持独立', async () => {
@@ -131,16 +131,16 @@ it('分段选择用方向键跳过禁用项，两个同页分组保持独立', a
 
 it.each(['dialog', 'sheet'] as const)('%s 支持键盘打开、Esc 和关闭按钮，焦点回到触发器', async variant => {
   const user = userEvent.setup()
-  render(<Dialog variant={variant} trigger="编辑设置" title="编辑偏好" description="修改设备显示名称。">
-    <TextField label="设备名称" />
+  render(<Dialog variant={variant} trigger="编辑设置" title="编辑偏好" description="修改分组显示名称。">
+    <TextField label="分组名称" />
   </Dialog>)
   const trigger = screen.getByRole('button', { name: '编辑设置' })
   await user.tab()
   expect(document.activeElement).toBe(trigger)
   await user.keyboard('{Enter}')
-  const popup = await screen.findByRole('dialog', { name: '编辑偏好', description: '修改设备显示名称。' })
+  const popup = await screen.findByRole('dialog', { name: '编辑偏好', description: '修改分组显示名称。' })
   await waitFor(() => expect(popup.contains(document.activeElement)).toBe(true))
-  const field = within(popup).getByRole('textbox', { name: '设备名称' })
+  const field = within(popup).getByRole('textbox', { name: '分组名称' })
   const close = within(popup).getByRole('button', { name: '关闭' })
   await user.click(field)
   await user.tab()
@@ -162,22 +162,22 @@ it.each(['dialog', 'sheet'] as const)('%s 支持键盘打开、Esc 和关闭按�
 
 it('键盘聚焦可查看工具提示，Esc 收起提示且保留触发器焦点', async () => {
   const user = userEvent.setup()
-  const label = '使用系统当前的默认设备。'
-  const hint = '当前设置由系统管理。'
+  const label = '选择列表中的默认分组。'
+  const hint = '保存后使用此分组。'
   render(<>
-    <p id="device-hint">{hint}</p>
-    <Tooltip label={label}><Button aria-describedby="device-hint">默认设备说明</Button></Tooltip>
+    <p id="group-hint">{hint}</p>
+    <Tooltip label={label}><Button aria-describedby="group-hint">默认分组说明</Button></Tooltip>
   </>)
-  const trigger = screen.getByRole('button', { name: '默认设备说明', description: text => text.includes(hint) })
+  const trigger = screen.getByRole('button', { name: '默认分组说明', description: text => text.includes(hint) })
   await user.tab()
   const tooltip = await screen.findByRole('tooltip')
   expect(tooltip.textContent).toBe(label)
   expect(screen.getByRole('button', {
-    name: '默认设备说明',
+    name: '默认分组说明',
     description: text => text.includes(hint) && text.includes(label),
   })).toBe(trigger)
   await user.keyboard('{Escape}')
   await waitFor(() => expect(screen.queryByRole('tooltip')).toBeNull())
   expect(document.activeElement).toBe(trigger)
-  expect(screen.getByRole('button', { name: '默认设备说明', description: text => text.includes(hint) })).toBe(trigger)
+  expect(screen.getByRole('button', { name: '默认分组说明', description: text => text.includes(hint) })).toBe(trigger)
 })
