@@ -1,0 +1,40 @@
+{
+  "name": "@ethengod/desktop-ui-kit",
+  "version": "0.1.0",
+  "description": "ChatGPT Launcher 与 AudioSwitch 共用的 React 桌面界面组件",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "repository": { "type": "git", "url": "git+https://github.com/EthenGod/Desktop-UI-Kit.git" },
+  "files": ["dist", "THIRD-PARTY.md"],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./styles.css": "./dist/styles.css"
+  },
+  "sideEffects": ["**/*.css"],
+  "engines": { "node": "^24.15.0 || >=26.0.0" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "npm run build:lib && npm run build:preview",
+    "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
+    "build:preview": "vite build",
+    "prepare": "npm run build:lib",
+    "test": "vitest run --environment jsdom",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": { "@base-ui/react": "1.9.0", "@radix-ui/colors": "3.0.0" },
+  "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" },
+  "devDependencies": {
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.12",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "31.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  }
+}
