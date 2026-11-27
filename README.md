@@ -4,9 +4,11 @@ ChatGPT Launcher 与 AudioSwitch（声间）的 React 组件库。同一组按�
 
 ## 本地预览
 
-使用 Node.js 24.15+（24.x）或 26+。在仓库根目录运行：
+使用 Node.js 24.15+（24.x）或 26+，以及有此私库读取权限的 Git 账号。
 
 ```sh
+git clone https://github.com/EthenGod/Desktop-UI-Kit.git
+cd Desktop-UI-Kit
 npm ci
 npm run dev
 ```
@@ -15,10 +17,10 @@ npm run dev
 
 ## 接入 React 项目
 
-在使用 React 19、React DOM 19 和 CSS 打包工具的项目中安装。Git 需要有此私有仓库的读取权限。
+在已安装依赖的组件库根目录运行 `npm pack`，会生成 `ethengod-desktop-ui-kit-0.1.0.tgz`。在使用 React 19、React DOM 19 和 CSS 打包工具的项目中安装这个文件。下例假设两个项目位于同一级目录。
 
 ```sh
-npm install git+https://github.com/EthenGod/Desktop-UI-Kit.git
+npm install "../Desktop-UI-Kit/ethengod-desktop-ui-kit-0.1.0.tgz"
 ```
 
 在入口导入一次样式，用 `Theme` 包住设置区。弹窗和工具提示会沿用触发器所在的主题。
@@ -74,7 +76,7 @@ npm test
 npm run build
 ```
 
-`dist/` 包含 ESM、TypeScript 声明和样式表，`preview-dist/` 是可用静态服务器打开的预览。需要本地安装包时运行 `npm pack`，在消费项目用 `npm install <tgz 文件路径>` 安装。
+`dist/` 包含 ESM、TypeScript 声明和样式表，`preview-dist/` 是可用静态服务器打开的预览。
 
 ## 来源
 
