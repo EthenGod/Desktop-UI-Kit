@@ -7,20 +7,20 @@
 下面列出纳入版本控制的文件。路径以仓库根目录为起点。
 
 ```text
-.
-├── src/
+.                   # 根目录存放项目说明、依赖清单和构建配置。
+├── src/            # 实现组件、主题和样式，并导出公共接口。
 │   ├── index.ts
 │   ├── components.tsx
 │   ├── theme.tsx
 │   └── styles.css
-├── preview/
+├── preview/        # 用交互示例展示组件的用法和外观。
 │   ├── main.tsx
 │   └── preview.css
-├── tests/
+├── tests/          # 验证组件交互、键盘操作和主题切换。
 │   ├── components.test.tsx
 │   └── theme.test.tsx
-├── output/
-│   └── playwright/
+├── output/         # 存放预览验收产生的文件。
+│   └── playwright/ # 保存浏览器验收截图，供 README 展示。
 │       ├── gray-blue-light.png
 │       └── slate-indigo-dark-narrow.png
 ├── index.html
