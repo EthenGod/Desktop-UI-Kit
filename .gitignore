@@ -1,5 +1,40 @@
+# npm 依赖、构建和打包产物
 node_modules/
 dist/
 preview-dist/
-coverage/
 *.tgz
+
+# Vite、TypeScript 和测试工具的本地缓存与报告
+/.vite/
+/.vite-temp/
+*.tsbuildinfo
+coverage/
+/test-results/
+/playwright-report/
+/.playwright-cli/
+
+# output/ 存放本地验收资料，保留 README 展示的两张截图
+/output/*
+!/output/playwright/
+/output/playwright/*
+!/output/playwright/gray-blue-light.png
+!/output/playwright/slate-indigo-dark-narrow.png
+
+# 本地环境变量和配置示例
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# 编辑器、本机工具、系统文件与临时日志
+/.vs/
+/.codex/
+/.claude/settings.local.json
+*.suo
+*.log
+*.tmp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
