@@ -18,9 +18,9 @@
 
 `<Theme theme="graphite-sky"><GlassSurface className="sample">{children}</GlassSurface></Theme>` 把内容放在玻璃表面上。可用 `className` 或 `style` 设置内距和尺寸。放在有纹理或色块的背景上时，透过边缘可以看到背景线条弯折，表面上的文字保持清晰。另两套组件显示各自的普通面板。
 
-移动指针可观察局部高光，按下时光圈从触点向外扩散。玻璃页签和分段选择的选中层随选项滑动，拖动数值滑杆时滑块随方向轻微倾斜、拉伸，松手复位。键盘沿用各控件的焦点和按键。减少动态效果时保留静态材质，增加对比度或减少透明度时使用实色表面。
+指针下有一层柔光，进入玻璃表面后会叠加局部高光。按住时高光在 160 ms 内展开，松开后用 260 ms 扩散淡出。表面按下及拖动时会轻微形变，松手回弹。玻璃页签和分段选择的选中层随选项滑动，拖动数值滑杆时滑块随方向轻微倾斜、拉伸，松手复位。键盘沿用各控件的焦点和按键。减少动态效果时保留静态材质，增加对比度或减少透明度时使用实色表面。
 
-在「排版试用」切换「组件」查看样张。实现和材质样式在 `src/components/glass-surface.tsx`、`src/components/glass-surface.css`。运行 `npm test -- tests/glass-surface.test.tsx` 检查主题隔离、指针反馈和系统偏好切换。
+在「排版试用」切换「组件」查看样张。表面与选中层在 `src/components/glass-surface.tsx`，折射和指针处理在 `src/components/glass-runtime.js`，样式在 `glass-surface.css`。运行 `npm test -- tests/glass-surface.test.tsx` 检查主题隔离、键盘与表单。实际光照和系统偏好按 HANDOFF.md 在离线预览中验收。
 
 ## 布局
 
@@ -57,7 +57,7 @@
 
 按 Enter 或空格开合。箭头旋转，面板按内容高度展开或收起。折叠后保留子项的状态，键盘会越过隐藏内容。减少动态效果时直接切换。
 
-在「查看排版参数」上快速开合。实现和样式在 `src/components/disclosure.tsx`、`disclosure.css`。运行 `npm test -- tests/disclosure.test.tsx` 检查焦点、禁用和受控开合。
+「玻璃」使用 `details` 和 `summary`。内容按实际高度展开 250 ms、收起 200 ms，中途反向从当前高度继续。可在「查看排版参数」上快速开合。实现和样式在 `src/components/disclosure.tsx`、`disclosure.css`。运行 `npm test -- tests/disclosure.test.tsx` 检查焦点、禁用和受控开合。
 
 ## 操作
 
@@ -99,7 +99,7 @@
 
 ### RangeField
 
-`<RangeField label="字号" name="size" value={size} onValueChange={setSize} min={12} max={32} step={1} unit="px" />` 用于调节单个数值。默认范围为 0 至 100，步长为 1。自定义范围时使 `min < max`，`step` 为正数。可选单位同时用于可见读数和辅助技术读值。
+`<RangeField label="字号" name="size" value={size} onValueChange={setSize} min={12} max={32} step={1} unit="px" />` 用于调节单个数值。「玻璃」的 `src/components/glass-range.tsx` 使用原生范围输入、填充轨道和 42 × 28 px 滑块。拖动时滑块连续移动，读数按步长取整。默认范围为 0 至 100，步长为 1。自定义范围时使 `min < max`，`step` 为正数。可选单位同时用于可见读数和辅助技术读值。
 
 拖动时填充和滑块跟随指针，按方向键逐步调整，Home 和 End 跳到端点。按下时滑块出现外圈，键盘操作保留焦点描边。表单通过 `name` 提交数值，重置时由调用方恢复受控值。`disabled` 会禁用操作并从提交数据中排除该字段。
 

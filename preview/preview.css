@@ -74,12 +74,13 @@
 .catalog-type-controls { display: grid; align-content: start; gap: 8px; }
 .catalog-type-stage { display: grid; min-inline-size: 0; }
 @scope ([data-dk-theme="graphite-sky"]) to ([data-dk-theme]) {
+  .catalog-type-paper { align-self: center; min-block-size: 56px; padding: 4px 10px 4px 18px; }
   .catalog-type-stage {
     padding: clamp(12px, 2vw, 24px);
     border-radius: var(--dk-radius);
     background:
       repeating-linear-gradient(119deg, transparent 0 15px, color-mix(in srgb, var(--dk-accent) 28%, transparent) 15px 18px),
-      linear-gradient(119deg, var(--sky-3) 0 26%, var(--sky-7) 26% 48%, var(--mauve-4) 48% 72%, var(--sky-5) 72%);
+      linear-gradient(119deg, var(--blue-3) 0 26%, var(--blue-7) 26% 48%, var(--slate-4) 48% 72%, var(--blue-5) 72%);
   }
 }
 .catalog-type-paper {
@@ -87,10 +88,14 @@
   align-content: center;
   min-inline-size: 0;
   padding: 16px 20px;
-  border: 1px solid var(--dk-border);
-  border-radius: var(--dk-radius);
-  background: var(--dk-bg);
   overflow-wrap: anywhere;
+}
+@scope ([data-dk-theme]:not([data-dk-theme="graphite-sky"])) to ([data-dk-theme]) {
+  .catalog-type-paper {
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-radius);
+    background: var(--dk-bg);
+  }
 }
 .catalog-type-paper small { color: var(--dk-muted); font-size: var(--dk-caption); }
 .catalog-type-paper p { margin: 6px 0 0; }
