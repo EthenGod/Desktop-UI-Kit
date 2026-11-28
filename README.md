@@ -2,7 +2,7 @@
 
 用于桌面设置页的 React 组件库。按钮、设置行、表单和浮层提供灰蓝与岩灰靛蓝两套外观，均可跟随系统切换明暗模式。
 
-[组件手册](COMPONENTS.md)整理了 14 个公共组件的用法、状态、动效和测试入口。维护项目时可从[项目地图](PROJECT_MAP.md)查找对应文件。
+[组件手册](COMPONENTS.md)整理了 14 个公共组件的用法、状态、动效和测试入口。维护项目时可从[项目地图](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/PROJECT_MAP.md)查找对应文件。
 
 ## 本地预览
 
@@ -55,7 +55,7 @@ export function Preferences() {
 | 设置行 | 最小高度 40px，上下内距 8px | 最小高度 68px，上下内距 16px |
 | 窗口标题 | 24px | 20px |
 
-两套外观共享 14 px 正文、12 px 辅文和 36×22 px 开关，均可使用居中对话框或贴边抽屉。按钮状态过渡为 150 ms，抽屉进入为 250 ms、退出为 200 ms，均响应系统的减少动态效果设置。[灰蓝浅色预览（1100px）](output/playwright/gray-blue-light.png) / [岩灰靛蓝深色下拉菜单（320px）](output/playwright/slate-indigo-dark-narrow.png)
+两套外观共享 14 px 正文、12 px 辅文和 36×22 px 开关，均可使用居中对话框或贴边抽屉。按钮状态过渡为 150 ms，抽屉进入为 250 ms、退出为 200 ms，均响应系统的减少动态效果设置。[灰蓝浅色预览（1100px）](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/output/playwright/gray-blue-light.png) / [岩灰靛蓝深色下拉菜单（320px）](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/output/playwright/slate-indigo-dark-narrow.png)
 
 ## 组件速查
 

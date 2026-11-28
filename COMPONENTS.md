@@ -2,7 +2,7 @@
 
 从 `@ethengod/desktop-ui-kit` 导入组件，在应用入口导入一次 `@ethengod/desktop-ui-kit/styles.css`。下面的片段写在 React 组件内，受控值和事件处理函数由调用方提供。安装步骤见 [README](README.md#接入-react-项目)。
 
-在仓库根目录运行 `npm test -- tests/fields.test.tsx` 可以单独验证表单控件。其他组件用各节链接的测试文件替换这个路径。需要观察颜色、布局或动效时，运行 `npm run build:preview`，直接打开 `preview-dist/Desktop-UI-Kit-Preview.html`。页面里的示例组合见 [preview/main.tsx](preview/main.tsx)。
+在仓库根目录运行 `npm test -- tests/fields.test.tsx` 可以单独验证表单控件。其他组件用各节链接的测试文件替换这个路径。需要观察颜色、布局或动效时，运行 `npm run build:preview`，直接打开 `preview-dist/Desktop-UI-Kit-Preview.html`。页面里的示例组合见 [preview/main.tsx](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/preview/main.tsx)。
 
 ## 主题
 
@@ -12,7 +12,7 @@
 
 并排或嵌套放置的主题可以独立切换。弹窗、抽屉和提示跟随最近的主题容器。共用的颜色、圆角、字号和动效时长定义在主题变量中。系统开启「减少动态效果」后，组件直接切换状态。
 
-在预览中切换「组件外观」和「显示模式」，再打开「主题规格」对照浮层配色。[实现](src/theme.tsx) / [主题变量](src/theme.css) / [无障碍样式](src/styles.css) / [测试](tests/theme.test.tsx)
+在预览中切换「组件外观」和「显示模式」，再打开「主题规格」对照浮层配色。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/theme.tsx) / [主题变量](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/theme.css) / [无障碍样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/styles.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/theme.test.tsx)
 
 ## 布局
 
@@ -20,13 +20,13 @@
 
 `<Panel title="分组" action={<Button onClick={refresh}>刷新</Button>}>{children}</Panel>` 将内容分区。`title` 是可访问名称，`action` 是可选的标题行操作。面板没有开合状态。切换主题时，背景和边框随主题色过渡。
 
-在「列表与加载」看标题和右侧按钮对齐，缩窄窗口看标题行换行。[实现](src/components/layout.tsx) / [样式](src/components/layout.css) / [测试](tests/layout.test.tsx)
+在「列表与加载」看标题和右侧按钮对齐，缩窄窗口看标题行换行。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/layout.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/layout.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/layout.test.tsx)
 
 ### SettingRow
 
 `<SettingRow title="显示说明" description="在列表中显示分组说明。"><Switch label="显示说明" /></SettingRow>` 将文字和操作排在同一行。`description` 可省略，子控件自行提供可访问名称和交互状态。
 
-灰蓝的行高至少为 40 px，岩灰靛蓝至少为 68 px。窄窗允许操作区换行。行内动效由按钮或开关负责。在「设置表单」切换主题，检查说明文字与控件的对齐。[实现](src/components/layout.tsx) / [样式](src/components/layout.css) / [测试](tests/layout.test.tsx)
+灰蓝的行高至少为 40 px，岩灰靛蓝至少为 68 px。窄窗允许操作区换行。行内动效由按钮或开关负责。在「设置表单」切换主题，检查说明文字与控件的对齐。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/layout.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/layout.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/layout.test.tsx)
 
 ## 操作
 
@@ -36,13 +36,13 @@
 
 悬停、按下、键盘聚焦、禁用和等待都有对应状态。仅传 `pending` 时保留焦点并阻止再次激活。主按钮禁用后变灰，恢复可用时回到主题色，两向过渡均为 150 ms。
 
-修改「刷新间隔」，观察「保存设置」启用，保存后观察按钮变灰。[实现](src/components/button.tsx) / [样式](src/components/button.css) / [测试](tests/button.test.tsx)
+修改「刷新间隔」，观察「保存设置」启用，保存后观察按钮变灰。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/button.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/button.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/button.test.tsx)
 
 ### Switch
 
 `<Switch label="显示说明" checked={enabled} onCheckedChange={setEnabled} />`。非受控用法传 `defaultChecked`。需要参与表单提交时传 `name` 和 `value`，只有选中项进入表单数据。
 
-支持点击或按空格切换。`disabled` 和 `pending` 都阻止修改，等待状态另有忙碌语义。轨道变色、滑块平移约 150 ms。在「显示分组说明」试用空格，并对照下方禁用的「共享设置」。[实现](src/components/switch.tsx) / [样式](src/components/switch.css) / [测试](tests/switch.test.tsx)
+支持点击或按空格切换。`disabled` 和 `pending` 都阻止修改，等待状态另有忙碌语义。轨道变色、滑块平移约 150 ms。在「显示分组说明」试用空格，并对照下方禁用的「共享设置」。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/switch.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/switch.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/switch.test.tsx)
 
 ## 表单
 
@@ -50,7 +50,7 @@
 
 `<TextField label="刷新间隔" value={interval} onChange={e => setIntervalValue(e.target.value)} error={error} />`。用 `description` 提供说明，用 `error` 提供错误信息。两者都会与输入项关联，已有的 `aria-describedby` 也会保留。
 
-点击或 Tab 聚焦都会加深外圈。出错时外圈使用错误色，边框和阴影约 150 ms 过渡。在「刷新间隔」输入 99，再改回 1 至 60 之间的整数，检查错误提示和保存状态。[实现](src/components/fields.tsx) / [样式](src/components/fields.css) / [测试](tests/fields.test.tsx)
+点击或 Tab 聚焦都会加深外圈。出错时外圈使用错误色，边框和阴影约 150 ms 过渡。在「刷新间隔」输入 99，再改回 1 至 60 之间的整数，检查错误提示和保存状态。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/fields.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/fields.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/fields.test.tsx)
 
 ### SelectField
 
@@ -58,13 +58,13 @@
 
 支持主题化菜单的浏览器会显示与文本框聚焦相同的外圈。打开和关闭均保持控件尺寸，箭头在 180 ms 内翻转。选中项右侧显示 6 px 主题色圆点。多选、可见行数大于 1 的列表及未支持主题化菜单的浏览器沿用原生选项界面。
 
-在「默认分组」用鼠标选择，用空格展开、方向键浏览、Enter 确认、Esc 取消。快速开合观察箭头中途反向，禁用项应无法选中。[实现](src/components/fields.tsx) / [样式](src/components/fields.css) / [测试](tests/fields.test.tsx)
+在「默认分组」用鼠标选择，用空格展开、方向键浏览、Enter 确认、Esc 取消。快速开合观察箭头中途反向，禁用项应无法选中。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/fields.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/fields.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/fields.test.tsx)
 
 ### SegmentedControl
 
 `<SegmentedControl label="显示模式" options={modes} value={mode} onChange={setMode} />`。`options` 中每项包含唯一的字符串 `value`、显示文字 `label`，可选 `disabled`。`onChange` 直接收到选中值。可用 `name` 指定单选组的表单字段名。
 
-两套主题均为 11 px 外圆角和 8 px 内圆角。常态边框透明，键盘焦点描边为 2 px。选中底色随选项平移，时长 180 ms。在「组件外观」和「显示模式」上分别按方向键，检查每组只保留一个选中项。[实现](src/components/segmented-control.tsx) / [样式](src/components/segmented-control.css) / [测试](tests/segmented-control.test.tsx)
+两套主题均为 11 px 外圆角和 8 px 内圆角。常态边框透明，键盘焦点描边为 2 px。选中底色随选项平移，时长 180 ms。在「组件外观」和「显示模式」上分别按方向键，检查每组只保留一个选中项。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/segmented-control.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/segmented-control.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/segmented-control.test.tsx)
 
 ## 反馈
 
@@ -72,19 +72,19 @@
 
 `<Badge tone="warning">待保存</Badge>` 显示短状态文字。`tone` 支持 `neutral`、`success`、`warning`，默认 `neutral`。背景色随状态过渡，标记本身没有点击行为或实时播报。
 
-在表单中修改一个值，检查「已保存」与「待保存」的文字和配色。[实现](src/components/feedback.tsx) / [样式](src/components/feedback.css) / [测试](tests/feedback.test.tsx)
+在表单中修改一个值，检查「已保存」与「待保存」的文字和配色。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/feedback.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/feedback.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/feedback.test.tsx)
 
 ### Notice
 
 `<Notice tone="success" actions={<Button onClick={dismiss}>收起</Button>}>已保存。</Notice>`。`info`、`success` 和 `warning` 通过 `status` 播报，`danger` 通过 `alert` 播报。操作放在 `actions`，显示与收起由调用方控制。
 
-出现时约 250 ms 淡入并上移 4 px。保存设置后检查提示，再点击「收起」。[实现](src/components/feedback.tsx) / [样式与关键帧](src/components/feedback.css) / [测试](tests/feedback.test.tsx)
+出现时约 250 ms 淡入并上移 4 px。保存设置后检查提示，再点击「收起」。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/feedback.tsx) / [样式与关键帧](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/feedback.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/feedback.test.tsx)
 
 ### Skeleton
 
 `<Skeleton loading={loading} rows={4} label="正在加载分组">{list}</Skeleton>`。`rows` 默认为 3。单独使用 `<Skeleton />` 会一直显示占位条。传入布尔值 `loading` 后，组件管理占位层和内容层，内容保持挂载。隐藏层暂停交互，并从辅助技术的阅读顺序中移出。
 
-高光从左向右扫过，周期为 2.1 秒，回到起点前完全淡出。数据就绪时两层交叉淡化 200 ms。开启减少动态效果后，占位条静止，切换立即完成。在「列表与加载」往返点击「预览加载」和「显示列表」。[实现](src/components/feedback.tsx) / [样式与关键帧](src/components/feedback.css) / [测试](tests/feedback.test.tsx)
+高光从左向右扫过，周期为 2.1 秒，回到起点前完全淡出。数据就绪时两层交叉淡化 200 ms。开启减少动态效果后，占位条静止，切换立即完成。在「列表与加载」往返点击「预览加载」和「显示列表」。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/feedback.tsx) / [样式与关键帧](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/feedback.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/feedback.test.tsx)
 
 ## 滚动与浮层
 
@@ -94,16 +94,16 @@
 
 灰蓝内嵌滚动区在滚动、移动滑块上的指针或键盘聚焦时显现。传入 `persistent` 可在有溢出时持续显示。岩灰靛蓝默认持续显示。滚动条淡入和淡出时，内容边距同步过渡。溢出消失后，滑块在淡出期间保留上一帧的位置和尺寸。
 
-在「列表与加载」拖动滑块。调整窗口直到页面滚动条刚好消失，马上反向调整，观察滑块和内容回中的连续性。[实现](src/components/scroll-area.tsx) / [样式](src/components/scroll-area.css) / [测试](tests/scroll-area.test.tsx)
+在「列表与加载」拖动滑块。调整窗口直到页面滚动条刚好消失，马上反向调整，观察滑块和内容回中的连续性。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/scroll-area.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/scroll-area.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/scroll-area.test.tsx)
 
 ### Dialog
 
 `<Dialog trigger="打开设置" title="设置" variant="sheet">{form}</Dialog>`。默认 `variant="dialog"` 居中显示，`sheet` 从右侧滑入。`trigger` 是触发按钮的内容。`description`、`actions` 和 `closeLabel` 分别设置说明、附加操作和关闭按钮文字。受控用法传 `open`、`onOpenChange`，非受控初始状态可用 `defaultOpen`。
 
-弹窗淡入并轻微缩放，抽屉只做平移，进入 250 ms，退出 200 ms。打开时焦点进入浮层，Tab 在其中循环，关闭后回到触发器。在「弹窗与抽屉」分别打开两种外观，进入途中按 Esc，再在矮窗中滚动正文。[实现](src/components/overlays.tsx) / [样式](src/components/overlays.css) / [交互测试](tests/overlays.test.tsx) / [主题测试](tests/theme.test.tsx)
+弹窗淡入并轻微缩放，抽屉只做平移，进入 250 ms，退出 200 ms。打开时焦点进入浮层，Tab 在其中循环，关闭后回到触发器。在「弹窗与抽屉」分别打开两种外观，进入途中按 Esc，再在矮窗中滚动正文。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/overlays.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/overlays.css) / [交互测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/overlays.test.tsx) / [主题测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/theme.test.tsx)
 
 ### Tooltip
 
 `<Tooltip label="切换分组列表与加载骨架"><Button>预览加载</Button></Tooltip>`。传入单个可聚焦的触发控件。自定义控件需把触发属性和 ref 传给实际 DOM 元素。
 
-悬停约 500 ms 或键盘聚焦时显示，Esc 收起。浮层淡入并轻微缩放，时长 150 ms。触发控件已有的说明会保留。在「预览加载」上用 Tab 聚焦，再按 Esc 检查焦点位置。[实现](src/components/overlays.tsx) / [样式](src/components/overlays.css) / [交互测试](tests/overlays.test.tsx) / [主题测试](tests/theme.test.tsx)
+悬停约 500 ms 或键盘聚焦时显示，Esc 收起。浮层淡入并轻微缩放，时长 150 ms。触发控件已有的说明会保留。在「预览加载」上用 Tab 聚焦，再按 Esc 检查焦点位置。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/overlays.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/overlays.css) / [交互测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/overlays.test.tsx) / [主题测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/theme.test.tsx)
