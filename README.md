@@ -19,7 +19,7 @@ npm run dev
 
 ## 接入 React 项目
 
-要让 AI 迁移已有页面，可使用[本版 AI 接入指南](https://github.com/EthenGod/Desktop-UI-Kit/blob/4c8f9d05421bca128fc81dd0d029a88bd88180c1/AI_INTEGRATION.md)中的安装步骤、提示词和验收方法。
+要让 AI 迁移已有页面，可使用[AI 接入指南](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/AI_INTEGRATION.md)中的安装步骤、提示词和验收方法。
 
 在已安装依赖的组件库根目录运行 `npm pack`，会生成 `ethengod-desktop-ui-kit-0.1.0.tgz`。在使用 React 19、React DOM 19 和 CSS 打包工具的项目中安装这个文件。下例假设两个项目位于同一级目录。
 
