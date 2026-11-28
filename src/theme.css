@@ -6,6 +6,10 @@
 @import '@radix-ui/colors/slate-dark.css';
 @import '@radix-ui/colors/indigo.css';
 @import '@radix-ui/colors/indigo-dark.css';
+@import '@radix-ui/colors/mauve.css';
+@import '@radix-ui/colors/mauve-dark.css';
+@import '@radix-ui/colors/sky.css';
+@import '@radix-ui/colors/sky-dark.css';
 @import '@radix-ui/colors/green.css';
 @import '@radix-ui/colors/green-dark.css';
 @import '@radix-ui/colors/amber.css';
@@ -46,6 +50,7 @@
   --dk-switch-on: var(--blue-9);
   --dk-switch-on-hover: var(--blue-10);
   --dk-thumb-press: 1.12;
+  --dk-switch-checked-ink: white;
   --dk-selected: var(--gray-5);
   --dk-menu-selected: var(--gray-3);
   --dk-menu-item-size: var(--dk-body);
@@ -148,7 +153,44 @@
   --dk-spring: linear(0, .18 10%, .55 25%, .83 45%, .97 65%, 1.015 82%, 1);
 }
 
-:where(.dk-theme, .dk-button, .dk-section, .dk-row, .dk-field, .dk-segmented,
+:where([data-dk-theme="graphite-sky"]) {
+  --dk-bg: var(--mauve-1);
+  --dk-surface: var(--mauve-2);
+  --dk-subtle: var(--mauve-3);
+  --dk-hover: var(--mauve-4);
+  --dk-border: var(--mauve-6);
+  --dk-control-border: var(--mauve-7);
+  --dk-hover-border: var(--mauve-8);
+  --dk-contrast-border: var(--mauve-9);
+  --dk-text: var(--mauve-12);
+  --dk-muted: var(--mauve-11);
+  --dk-accent: var(--sky-11);
+  --dk-accent-bg: var(--sky-3);
+  --dk-accent-border: var(--sky-7);
+  --dk-solid: var(--sky-11);
+  --dk-solid-hover: color-mix(in srgb, var(--dk-solid), var(--dk-text) 12%);
+  --dk-focus: var(--dk-accent);
+  --dk-input-bg: var(--dk-bg);
+  --dk-switch-off: var(--mauve-8);
+  --dk-switch-off-hover: var(--mauve-9);
+  --dk-switch-on: var(--dk-solid);
+  --dk-switch-on-hover: var(--dk-solid-hover);
+  --dk-switch-checked-ink: var(--dk-solid-ink);
+  --dk-selected: var(--sky-4);
+  --dk-menu-selected: var(--dk-accent-bg);
+  --dk-menu-shift: -3px;
+  --dk-scroll-ink: var(--mauve-8);
+  --dk-scroll-active: var(--dk-accent);
+  --dk-title: 26px;
+  --dk-radius: 12px;
+  --dk-panel-radius: 16px;
+  --dk-control-height: 40px;
+  --dk-row-height: 52px;
+  --dk-row-padding: 12px;
+  --dk-row-divider: 1px;
+}
+
+:where(.dk-theme, .dk-tabs, .dk-range, .dk-disclosure, .dk-button, .dk-section, .dk-row, .dk-field, .dk-segmented,
   .dk-badge, .dk-notice, .dk-scroll, .dk-dialog, .dk-tooltip) {
   color: var(--dk-text);
   font: var(--dk-body)/1.5 var(--dk-font);

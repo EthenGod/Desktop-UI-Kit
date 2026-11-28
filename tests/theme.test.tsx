@@ -34,11 +34,11 @@ it('随系统模式实时更新，显式指定的嵌套主题独立生效', () =
   expect(document.documentElement.hasAttribute('data-dk-theme')).toBe(false)
 })
 
-it('工具提示与抽屉挂载到最近的主题，打开时能同步切换明暗', async () => {
+it.each(['slate-indigo', 'graphite-sky'] as const)('%s 内的工具提示和抽屉跟随最近主题的明暗', async theme => {
   const user = userEvent.setup()
   function Demo({ dark }: { dark: boolean }) {
     return <Theme theme="gray-blue" mode="light">
-      <Theme theme="slate-indigo" mode={dark ? 'dark' : 'light'} role="group" aria-label="设置面板">
+      <Theme theme={theme} mode={dark ? 'dark' : 'light'} role="group" aria-label="设置面板">
         <Tooltip label="显示条目详情"><Button>帮助</Button></Tooltip>
         <Dialog trigger="高级设置" title="显示选项" variant="sheet" />
       </Theme>

@@ -1,0 +1,49 @@
+.dk-tabs { min-inline-size: 0; }
+.dk-tab-list {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  border-block-end: 1px solid var(--dk-border);
+}
+.dk-tab {
+  box-sizing: border-box;
+  min-block-size: var(--dk-control-height);
+  max-inline-size: 100%;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--dk-radius) var(--dk-radius) 0 0;
+  background: transparent;
+  color: var(--dk-muted);
+  font: inherit;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: color var(--dk-fast) ease, background-color var(--dk-fast) ease;
+}
+.dk-tab:hover:not([data-disabled]) { background: var(--dk-subtle); }
+.dk-tab[data-active] { color: var(--dk-accent); }
+.dk-tab[data-disabled] { opacity: .5; cursor: default; }
+.dk-tab-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--active-tab-width);
+  height: 3px;
+  border-radius: 3px;
+  background: var(--dk-accent);
+  pointer-events: none;
+  transform: translate(var(--active-tab-left), calc(var(--active-tab-top) + var(--active-tab-height) - 3px));
+  transition: transform var(--dk-slide) var(--dk-spring), width var(--dk-slide) var(--dk-spring);
+}
+.dk-tab-page { padding-block-start: 12px; }
+.dk-tab-page[inert] { display: none; }
+.dk-tab-page:not([hidden], [inert]) { animation: dk-tab-appear var(--dk-fast) ease-out; }
+@keyframes dk-tab-appear { from { opacity: 0; } to { opacity: 1; } }
+.dk-tab:focus-visible, .dk-tab-page:focus-visible {
+  outline: 2px solid var(--dk-focus);
+  outline-offset: -2px;
+}
+@media (forced-colors: active) {
+  .dk-tab-marker { background: Highlight; forced-color-adjust: none; }
+  .dk-tab[data-disabled] { color: GrayText; opacity: 1; }
+}

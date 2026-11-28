@@ -1,0 +1,46 @@
+.dk-disclosure {
+  min-inline-size: 0;
+  border: 1px solid var(--dk-border);
+  border-radius: var(--dk-radius);
+  background: var(--dk-surface);
+}
+.dk-disclosure-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--dk-control-height);
+  padding: 8px 12px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--dk-text);
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color var(--dk-fast) ease-out;
+}
+.dk-disclosure-toggle:hover:not([data-disabled]) { background: var(--dk-subtle); }
+.dk-disclosure-toggle[data-disabled] { color: var(--dk-muted); cursor: default; }
+.dk-disclosure-toggle:focus-visible { outline: 2px solid var(--dk-focus); outline-offset: -2px; }
+.dk-disclosure-chevron {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-inline: 3px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: transform var(--dk-slide) var(--dk-spring);
+}
+.dk-disclosure-toggle[data-panel-open] .dk-disclosure-chevron { transform: rotate(225deg); }
+.dk-disclosure-panel {
+  height: var(--collapsible-panel-height);
+  overflow: clip;
+  transition: height var(--dk-slide) ease-in-out, opacity var(--dk-fast) ease;
+}
+.dk-disclosure-panel:is([data-starting-style], [data-ending-style]) { height: 0; opacity: 0; }
+.dk-disclosure-content { padding: 8px 12px 12px; overflow-wrap: anywhere; }

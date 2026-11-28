@@ -1,4 +1,7 @@
 export { Button, type ButtonProps } from './components/button.js'
+export { Tabs, type TabsProps } from './components/tabs.js'
+export { Disclosure, type DisclosureProps } from './components/disclosure.js'
+export { RangeField, type RangeFieldProps } from './components/range-field.js'
 export { Panel, SettingRow } from './components/layout.js'
 export { Switch } from './components/switch.js'
 export { TextField, SelectField } from './components/fields.js'

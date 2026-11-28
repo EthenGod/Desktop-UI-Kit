@@ -1,0 +1,34 @@
+.dk-range { min-inline-size: 0; }
+.dk-range-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; overflow-wrap: anywhere; }
+.dk-range-heading output { color: var(--dk-muted); font-variant-numeric: tabular-nums; }
+.dk-range-control {
+  display: flex;
+  align-items: center;
+  min-block-size: 32px;
+  margin-inline: 9px;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: pointer;
+}
+.dk-range-track { width: 100%; height: 5px; border-radius: 5px; background: var(--dk-control-border); }
+.dk-range-fill { border-radius: inherit; background: var(--dk-accent); }
+.dk-range-thumb {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--dk-accent);
+  border-radius: 50%;
+  background: var(--dk-surface);
+  transition: box-shadow var(--dk-fast) ease-out;
+}
+.dk-range-thumb:has(:focus-visible) { outline: 2px solid var(--dk-focus); outline-offset: 3px; }
+.dk-range[data-dragging] .dk-range-thumb { box-shadow: 0 0 0 4px var(--dk-accent-bg); }
+.dk-range[data-disabled] { opacity: .55; }
+.dk-range[data-disabled] .dk-range-control { cursor: default; }
+@media (forced-colors: active) {
+  .dk-range-track { background: ButtonBorder; }
+  .dk-range-fill, .dk-range-thumb { background: Highlight; }
+  .dk-range-track, .dk-range-thumb { forced-color-adjust: none; }
+  .dk-range[data-disabled] { color: GrayText; opacity: 1; }
+  .dk-range[data-disabled] :is(.dk-range-fill, .dk-range-thumb) { background: GrayText; }
+}

@@ -3,14 +3,16 @@ import { createRoot } from 'react-dom/client'
 import {
   Badge, Button, Dialog, Notice, Panel, ScrollArea, SegmentedControl, SelectField,
   SettingRow, Skeleton, Switch, TextField, Theme, Tooltip,
-  type ColorMode, type DesktopTheme,
+  type ColorMode,
 } from '../src'
 import '../src/styles.css'
 import './preview.css'
+import { TypeSample } from './type-sample'
 
 const themes = [
-  { value: 'gray-blue', label: '灰蓝' },
-  { value: 'slate-indigo', label: '岩灰靛蓝' },
+  { value: 'gray-blue', label: '灰蓝', titleSize: 24, rowHeight: 40, radii: '8 / 12' },
+  { value: 'slate-indigo', label: '岩灰靛蓝', titleSize: 20, rowHeight: 68, radii: '8 / 12' },
+  { value: 'graphite-sky', label: '石墨天青', titleSize: 26, rowHeight: 52, radii: '12 / 16' },
 ] as const
 const modes = [
   { value: 'system', label: '随系统' },
@@ -131,10 +133,10 @@ function GroupList({ selected, showDetails }: { selected: string; showDetails: b
 }
 
 function Preview() {
-  const [theme, setTheme] = useState<DesktopTheme>('gray-blue')
+  const [theme, setTheme] = useState<typeof themes[number]['value']>('graphite-sky')
   const [mode, setMode] = useState<ColorMode>('system')
   const [saved, setSaved] = useState(initialSettings)
-  const isGrayBlue = theme === 'gray-blue'
+  const appearance = themes.find(item => item.value === theme)!
   const groupName = groups.find(group => group.id === saved.group)?.name
 
   return (
@@ -145,7 +147,7 @@ function Preview() {
             <header className="catalog-header">
               <div>
                 <h1>Desktop UI Kit</h1>
-                <p>预览设置项、表单与浮层。更改仅在本页生效。</p>
+                <p>预览排版、表单与浮层。更改仅在本页生效。</p>
               </div>
               <div className="catalog-controls">
                 <SegmentedControl label="组件外观" value={theme} options={themes}
@@ -155,6 +157,7 @@ function Preview() {
               </div>
             </header>
 
+            <TypeSample />
             <div className="catalog-grid">
               <div className="catalog-column">
                 <SettingsForm saved={saved} onSave={setSaved} />
@@ -171,12 +174,12 @@ function Preview() {
                   </SettingRow>
                   <SettingRow title="主题规格" description="查看当前外观的字体、尺寸和动效。">
                     <Dialog trigger="打开抽屉" variant="sheet" title="主题规格"
-                      description={isGrayBlue ? '灰蓝' : '岩灰靛蓝'}>
+                      description={appearance.label}>
                       <dl className="catalog-details">
                         <div><dt>正文字体</dt><dd>Segoe UI / Microsoft YaHei UI</dd></div>
-                        <div><dt>标题 / 正文 / 辅文</dt><dd>{isGrayBlue ? '24' : '20'} / 14 / 12 px</dd></div>
-                        <div><dt>设置行最小高度</dt><dd>{isGrayBlue ? '40' : '68'} px</dd></div>
-                        <div><dt>控件 / 面板圆角</dt><dd>8 / 12 px</dd></div>
+                        <div><dt>标题 / 正文 / 辅文</dt><dd>{appearance.titleSize} / 14 / 12 px</dd></div>
+                        <div><dt>设置行最小高度</dt><dd>{appearance.rowHeight} px</dd></div>
+                        <div><dt>控件 / 面板圆角</dt><dd>{appearance.radii} px</dd></div>
                         <div><dt>反馈 / 进入 / 退出</dt><dd>150 / 250 / 200 ms</dd></div>
                       </dl>
                     </Dialog>

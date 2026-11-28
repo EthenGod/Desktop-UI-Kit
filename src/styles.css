@@ -7,6 +7,9 @@
 @import './components/feedback.css';
 @import './components/scroll-area.css';
 @import './components/overlays.css';
+@import './components/tabs.css';
+@import './components/disclosure.css';
+@import './components/range-field.css';
 
 .dk-panel, .dk-badge, .dk-segments {
   transition: background-color var(--dk-fast) ease-out, color var(--dk-fast) ease-out,
@@ -26,7 +29,7 @@
 @media (prefers-reduced-motion: reduce) {
   :where(:root, [data-dk-theme]) { --dk-fast: 0ms; --dk-slide: 0ms; --dk-enter: 0ms; --dk-exit: 0ms; }
   :is(.dk-button, .dk-switch, .dk-thumb, .dk-segments span, .dk-dialog, .dk-backdrop, .dk-tooltip) { transition: none !important; }
-  .dk-notice { animation: none !important; }
+  .dk-notice, .dk-tab-page:not([hidden], [inert]) { animation: none !important; }
   .dk-skeleton > div > span::after { content: none; animation: none; }
   .dk-button:active { transform: none !important; }
   .dk-switch:active:not([data-disabled]) .dk-thumb { --dk-thumb-scale: 1; }

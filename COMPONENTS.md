@@ -2,13 +2,13 @@
 
 从 `@ethengod/desktop-ui-kit` 导入组件，在应用入口导入一次 `@ethengod/desktop-ui-kit/styles.css`。下面的片段写在 React 组件内，受控值和事件处理函数由调用方提供。安装步骤见 [README](README.md#接入-react-项目)。
 
-在仓库根目录运行 `npm test -- tests/fields.test.tsx` 可以单独验证表单控件。其他组件用各节链接的测试文件替换这个路径。需要观察颜色、布局或动效时，运行 `npm run build:preview`，直接打开 `preview-dist/Desktop-UI-Kit-Preview.html`。页面里的示例组合见 [preview/main.tsx](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/preview/main.tsx)。
+在仓库根目录运行 `npm test -- tests/fields.test.tsx` 可以单独验证表单控件。其他组件的测试文件列在各自小节末尾。需要观察颜色、布局或动效时，运行 `npm run build:preview`，直接打开 `preview-dist/Desktop-UI-Kit-Preview.html`。页面里的示例组合见 [preview/main.tsx](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/preview/main.tsx)。
 
 ## 主题
 
 ### Theme
 
-`<Theme theme="slate-indigo" mode="system">{children}</Theme>` 为一块界面设置配色。默认外观为灰蓝，可选 `gray-blue` 或 `slate-indigo`。`mode` 默认跟随系统，也可固定为 `light` 或 `dark`。
+`<Theme theme="slate-indigo" mode="system">{children}</Theme>` 为一块界面设置配色。默认外观为灰蓝，`gray-blue`、`slate-indigo`、`graphite-sky` 分别对应灰蓝、岩灰靛蓝和石墨天青。`mode` 默认跟随系统，也可固定为 `light` 或 `dark`。
 
 并排或嵌套放置的主题可以独立切换。弹窗、抽屉和提示跟随最近的主题容器。共用的颜色、圆角、字号和动效时长定义在主题变量中。系统开启「减少动态效果」后，组件直接切换状态。
 
@@ -26,7 +26,30 @@
 
 `<SettingRow title="显示说明" description="在列表中显示分组说明。"><Switch label="显示说明" /></SettingRow>` 将文字和操作排在同一行。`description` 可省略，子控件自行提供可访问名称和交互状态。
 
-灰蓝的行高至少为 40 px，岩灰靛蓝至少为 68 px。窄窗允许操作区换行。行内动效由按钮或开关负责。在「设置表单」切换主题，检查说明文字与控件的对齐。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/layout.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/layout.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/layout.test.tsx)
+灰蓝的行高至少为 40 px，岩灰靛蓝至少为 68 px，石墨天青至少为 52 px。窄窗允许操作区换行。行内动效由按钮或开关负责。在「设置表单」切换主题，检查说明文字与控件的对齐。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/layout.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/layout.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/layout.test.tsx)
+
+### Tabs
+
+用页签在同一块区域切换内容。每项提供唯一的 `value`、显示文字 `label` 和面板 `content`。
+
+```tsx
+<Tabs label="排版属性" defaultValue="size" items={[
+  { value: 'size', label: '字号', content: sizeEditor },
+  { value: 'space', label: '间距', content: spacingEditor },
+]} />
+```
+
+传 `value` 和 `onValueChange` 可由外部控制，`null` 表示没有选中页。方向键移动焦点并打开可用页，禁用项可聚焦并读出状态。选中下划线随页签移动，新面板淡入。切回上一页时保留其中的输入。
+
+在「排版试用」切换字号和字距。实现和样式在 `src/components/tabs.tsx`、`tabs.css`。运行 `npm test -- tests/tabs.test.tsx` 检查键盘、受控值和状态保留。
+
+### Disclosure
+
+`<Disclosure label="详细参数" defaultOpen>{details}</Disclosure>` 适合收起次要内容。默认折叠，传 `open`、`onOpenChange` 可受控，`disabled` 可锁定当前状态。
+
+按 Enter 或空格开合。箭头旋转，面板按内容高度展开或收起。折叠后保留子项的状态，键盘会越过隐藏内容。减少动态效果时直接切换。
+
+在「查看排版参数」上快速开合。实现和样式在 `src/components/disclosure.tsx`、`disclosure.css`。运行 `npm test -- tests/disclosure.test.tsx` 检查焦点、禁用和受控开合。
 
 ## 操作
 
@@ -64,7 +87,15 @@
 
 `<SegmentedControl label="显示模式" options={modes} value={mode} onChange={setMode} />`。`options` 中每项包含唯一的字符串 `value`、显示文字 `label`，可选 `disabled`。`onChange` 直接收到选中值。可用 `name` 指定单选组的表单字段名。
 
-两套主题均为 11 px 外圆角和 8 px 内圆角。常态边框透明，键盘焦点描边为 2 px。选中底色随选项平移，时长 180 ms。在「组件外观」和「显示模式」上分别按方向键，检查每组只保留一个选中项。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/segmented-control.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/segmented-control.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/segmented-control.test.tsx)
+三套主题均为 11 px 外圆角和 8 px 内圆角。常态边框透明，键盘焦点描边为 2 px。选中底色随选项平移，时长 180 ms。在「组件外观」和「显示模式」上分别按方向键，检查每组只保留一个选中项。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/segmented-control.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/segmented-control.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/segmented-control.test.tsx)
+
+### RangeField
+
+`<RangeField label="字号" name="size" value={size} onValueChange={setSize} min={12} max={32} step={1} unit="px" />` 用于调节单个数值。默认范围为 0 至 100，步长为 1。自定义范围时使 `min < max`，`step` 为正数。可选单位同时用于可见读数和辅助技术读值。
+
+拖动时填充和滑块跟随指针，按方向键逐步调整，Home 和 End 跳到端点。按下时滑块出现外圈，键盘操作保留焦点描边。表单通过 `name` 提交数值，重置时由调用方恢复受控值。`disabled` 会禁用操作并从提交数据中排除该字段。
+
+在「排版试用」拖动滑块或用方向键改变样张。实现和样式在 `src/components/range-field.tsx`、`range-field.css`。运行 `npm test -- tests/range-field.test.tsx` 检查读数、步长、端点及表单行为。
 
 ## 反馈
 
