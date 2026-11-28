@@ -30,7 +30,7 @@ SOFTWARE.
 
 ## Base UI
 
-按钮、开关、工具提示和弹窗使用 @base-ui/react。
+按钮、开关、滚动条、工具提示和弹窗使用 @base-ui/react。
 
 MIT License
 

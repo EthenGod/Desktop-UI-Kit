@@ -6,7 +6,7 @@
   "type": "module",
   "license": "GPL-3.0-only",
   "repository": { "type": "git", "url": "git+https://github.com/EthenGod/Desktop-UI-Kit.git" },
-  "files": ["dist", "THIRD-PARTY.md"],
+  "files": ["dist", "COMPONENTS.md", "THIRD-PARTY.md"],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
@@ -18,7 +18,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "npm run build:lib && npm run build:preview",
     "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
-    "build:preview": "vite build",
+    "build:preview": "vite build && node scripts/offline-preview.mjs",
     "prepare": "npm run build:lib",
     "test": "vitest run --environment jsdom",
     "typecheck": "tsc --noEmit"

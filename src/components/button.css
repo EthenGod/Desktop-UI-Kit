@@ -1,0 +1,61 @@
+.dk-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-inline-size: 100%;
+  min-height: var(--dk-control-height);
+  padding: 6px var(--dk-button-inset);
+  border: 1px solid var(--dk-control-border);
+  border-radius: var(--dk-radius);
+  background: var(--dk-button-bg);
+  font-weight: 500;
+  line-height: 20px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color var(--dk-fast) ease-out, border-color var(--dk-fast) ease-out,
+    color var(--dk-fast) ease-out, opacity var(--dk-fast) ease-out, transform var(--dk-fast) ease-out;
+}
+.dk-button[data-variant="primary"] {
+  background: var(--dk-solid);
+  color: var(--dk-solid-ink);
+  border-color: transparent;
+}
+.dk-button[data-variant="ghost"] {
+  background: transparent;
+  border-color: transparent;
+  color: var(--dk-muted);
+}
+.dk-button[data-size="small"], .dk-button[data-size="icon"] {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: var(--dk-caption);
+}
+.dk-button[data-size="icon"] { min-width: 32px; padding: 0 4px; }
+.dk-button:hover:not(:disabled, [aria-disabled="true"]) {
+  background: var(--dk-button-hover);
+  color: var(--dk-text);
+}
+.dk-button[data-variant="outline"]:hover:not(:disabled, [aria-disabled="true"]) {
+  border-color: var(--dk-hover-border);
+}
+.dk-button[data-variant="primary"]:hover:not(:disabled, [aria-disabled="true"]) {
+  background: var(--dk-solid-hover);
+  color: var(--dk-solid-ink);
+}
+.dk-button:active:not(:disabled, [aria-disabled="true"]) {
+  background: var(--dk-button-active);
+  transform: scale(var(--dk-button-press));
+}
+.dk-button[data-variant="primary"]:active:not(:disabled, [aria-disabled="true"]) {
+  background: var(--dk-solid-hover);
+  color: var(--dk-solid-ink);
+}
+.dk-button:is(:disabled, [aria-disabled="true"]) { opacity: .45; cursor: default; }
+.dk-button:where([data-variant="primary"]:not([aria-busy="true"])):is(:disabled, [aria-disabled="true"]) {
+  background: var(--dk-hover);
+  color: var(--dk-muted);
+  opacity: .8;
+}
+.dk-button[aria-busy="true"] { opacity: 1; cursor: progress; }

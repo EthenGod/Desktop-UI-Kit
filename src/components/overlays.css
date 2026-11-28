@@ -1,0 +1,88 @@
+.dk-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  background: #0008;
+  transition: opacity var(--dk-enter) ease-out;
+}
+.dk-dialog {
+  position: fixed;
+  z-index: 21;
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-control-border);
+  border-radius: var(--dk-overlay-radius);
+  box-shadow: 0 16px 48px #0004;
+  transition: opacity var(--dk-enter) ease-out, transform var(--dk-enter) var(--dk-spring);
+}
+.dk-dialog[data-variant="dialog"] {
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+}
+.dk-dialog-header { flex: none; padding: 16px 20px 12px; }
+.dk-dialog-header h2 { margin: 0; font-size: var(--dk-body); line-height: 1.4; font-weight: 600; }
+.dk-dialog-header p { margin: 4px 0 0; color: var(--dk-muted); font-size: var(--dk-caption); }
+.dk-dialog-body { min-block-size: min(2.5rem, 15dvh); }
+.dk-dialog-body > .dk-scroll { max-block-size: none; border-radius: 0; }
+.dk-dialog-body > .dk-scroll > .dk-scroll-content { padding: 0 20px 12px; }
+.dk-dialog-actions {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 20px;
+  border-block-start: 1px solid var(--dk-border);
+}
+.dk-dialog[data-variant="sheet"] {
+  inset: 0 0 0 auto;
+  width: min(480px, 100%);
+  max-height: 100dvh;
+  background: var(--dk-bg);
+  border: 0;
+  border-left: 1px solid var(--dk-border);
+  border-radius: 0;
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--dk-enter) cubic-bezier(.22, .61, .36, 1);
+}
+.dk-dialog[data-variant="sheet"] .dk-dialog-header { padding: 20px var(--dk-sheet-inset, 24px) 16px; }
+.dk-dialog[data-variant="sheet"] .dk-dialog-header h2 { font-size: var(--dk-title); }
+.dk-dialog[data-variant="sheet"] .dk-dialog-body { flex: 1 1 auto; }
+.dk-dialog[data-variant="sheet"] .dk-dialog-body > .dk-scroll > .dk-scroll-content { padding-inline: var(--dk-sheet-inset, 24px); }
+.dk-dialog[data-variant="sheet"] .dk-dialog-actions {
+  margin-block-start: auto;
+  padding: 14px var(--dk-sheet-inset, 24px);
+  background: var(--dk-surface);
+}
+.dk-dialog:is([data-starting-style], [data-ending-style]) { opacity: 0; transform: scale(.97) translateY(4px); }
+.dk-dialog[data-variant="sheet"]:is([data-starting-style], [data-ending-style]) {
+  opacity: 1;
+  transform: translate3d(100%, 0, 0);
+}
+.dk-dialog[data-variant="sheet"][data-ending-style] {
+  transition-duration: var(--dk-exit);
+  transition-timing-function: cubic-bezier(.4, 0, .8, .6);
+}
+.dk-backdrop:is([data-starting-style], [data-ending-style]) { opacity: 0; }
+:is(.dk-dialog, .dk-backdrop)[data-ending-style] { transition-duration: var(--dk-exit); transition-timing-function: ease-in; }
+
+.dk-tooltip-positioner { z-index: 30; max-width: min(260px, calc(100vw - 32px)); }
+.dk-tooltip {
+  padding: 6px 10px;
+  border: 1px solid var(--dk-control-border);
+  border-radius: var(--dk-radius);
+  background: var(--dk-surface);
+  font-size: var(--dk-caption);
+  overflow-wrap: anywhere;
+  box-shadow: 0 4px 12px #0002;
+  transform-origin: var(--transform-origin);
+  transition: opacity var(--dk-fast) ease-out, transform var(--dk-fast) var(--dk-spring);
+}
+.dk-tooltip:is([data-starting-style], [data-ending-style]) { opacity: 0; transform: scale(.96); }

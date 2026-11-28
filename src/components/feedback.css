@@ -1,0 +1,78 @@
+.dk-badge {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--dk-subtle);
+  color: var(--dk-muted);
+  font-size: var(--dk-caption);
+  overflow-wrap: anywhere;
+}
+.dk-badge[data-tone="success"] { background: var(--green-3); color: var(--green-11); }
+.dk-badge[data-tone="warning"] { background: var(--amber-3); color: var(--amber-11); }
+.dk-notice {
+  --notice-color: var(--dk-accent-border);
+  --notice-surface: var(--dk-accent-bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--notice-color);
+  border-radius: var(--dk-panel-radius);
+  background: var(--notice-surface);
+  animation: dk-in var(--dk-enter) ease-out;
+}
+.dk-notice > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.dk-notice p { margin: 0; }
+.dk-notice[data-tone="success"] { --notice-color: var(--green-7); --notice-surface: var(--green-2); }
+.dk-notice[data-tone="warning"] { --notice-color: var(--amber-7); --notice-surface: var(--amber-2); }
+.dk-notice[data-tone="danger"] { --notice-color: var(--red-7); --notice-surface: var(--red-2); }
+.dk-skeleton { position: relative; }
+.dk-skeleton > div {
+  display: grid;
+  gap: 10px;
+}
+.dk-skeleton > div > span {
+  position: relative;
+  height: 14px;
+  background: var(--dk-hover);
+  clip-path: inset(0 0 0 0 round 4px);
+}
+.dk-skeleton > div > span:nth-child(2n) { clip-path: inset(0 28% 0 0 round 4px); }
+.dk-skeleton > div > span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  --dk-shimmer-shoulder: color-mix(in srgb, var(--dk-shimmer) 54%, transparent);
+  --dk-shimmer-edge: color-mix(in srgb, var(--dk-shimmer) 12%, transparent);
+  background: linear-gradient(100deg, transparent 4%, var(--dk-shimmer-edge) 22%,
+    var(--dk-shimmer-shoulder) 36%, var(--dk-shimmer) 50%, var(--dk-shimmer-shoulder) 64%,
+    var(--dk-shimmer-edge) 78%, transparent 96%);
+  animation: dk-shimmer 2.1s linear infinite;
+}
+
+.dk-loading { position: relative; }
+.dk-loading > div {
+  display: flow-root;
+  min-inline-size: 0;
+  transition: opacity var(--dk-exit) ease-in-out, visibility 0s;
+}
+.dk-loading > [aria-hidden="true"] {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, var(--dk-exit);
+}
+.dk-loading > [aria-hidden="true"] .dk-skeleton > div > span::after { animation-play-state: paused; }
+
+@keyframes dk-in { from { opacity: .6; transform: translateY(4px); } }
+@keyframes dk-shimmer {
+  from { transform: translateX(-100%); opacity: 0; }
+  4%, 96% { opacity: 0; }
+  16%, 84% { opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}

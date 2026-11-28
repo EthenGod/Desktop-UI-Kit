@@ -1,26 +1,54 @@
 # 项目地图
 
-组件库的公共接口从 `src/index.ts` 导出。交互预览使用同一套源码，示例数据和页面布局放在 `preview/`。
+使用组件从 [组件手册](COMPONENTS.md) 开始。维护组件从 `src/components/` 下同名的实现和样式开始。`src/index.ts` 是公共包入口，交互预览也从这个入口导入。
 
 ## 目录树
 
-下面列出纳入版本控制的文件。路径以仓库根目录为起点。
+路径以仓库根目录为起点。下列文件纳入版本控制。
 
 ```text
-.                   # 根目录存放项目说明、依赖清单和构建配置。
-├── src/            # 实现组件、主题和样式，并导出公共接口。
+.                       # 根目录存放项目说明、依赖清单和构建配置。
+├── src/                # 实现组件库，提供公共导出、主题和样式入口。
+│   ├── components/     # 按用途放置组件实现及配套样式。
+│   │   ├── button.tsx
+│   │   ├── button.css
+│   │   ├── layout.tsx
+│   │   ├── layout.css
+│   │   ├── switch.tsx
+│   │   ├── switch.css
+│   │   ├── fields.tsx
+│   │   ├── fields.css
+│   │   ├── segmented-control.tsx
+│   │   ├── segmented-control.css
+│   │   ├── feedback.tsx
+│   │   ├── feedback.css
+│   │   ├── scroll-area.tsx
+│   │   ├── scroll-area.css
+│   │   ├── overlays.tsx
+│   │   ├── overlays.css
+│   │   └── class-name.ts
 │   ├── index.ts
 │   ├── components.tsx
 │   ├── theme.tsx
+│   ├── theme.css
 │   └── styles.css
-├── preview/        # 用交互示例展示组件的用法和外观。
+├── preview/            # 用完整的设置页演示组件组合、交互和窄窗布局。
 │   ├── main.tsx
 │   └── preview.css
-├── tests/          # 验证组件交互、键盘操作和主题切换。
-│   ├── components.test.tsx
+├── scripts/            # 将预览的脚本、样式和许可证合成离线 HTML。
+│   └── offline-preview.mjs
+├── tests/              # 按组件模块验证状态、表单行为、键盘操作和主题。
+│   ├── button.test.tsx
+│   ├── layout.test.tsx
+│   ├── switch.test.tsx
+│   ├── fields.test.tsx
+│   ├── segmented-control.test.tsx
+│   ├── feedback.test.tsx
+│   ├── scroll-area.test.tsx
+│   ├── overlays.test.tsx
 │   └── theme.test.tsx
-├── output/         # 存放预览验收产生的文件。
-│   └── playwright/ # 保存浏览器验收截图，供 README 展示。
+├── output/             # 存放本地预览验收资料。
+│   └── playwright/     # 保留 README 引用的两张浏览器截图。
 │       ├── gray-blue-light.png
 │       └── slate-indigo-dark-narrow.png
 ├── index.html
@@ -31,7 +59,10 @@
 ├── vite.config.ts
 ├── vite.lib.config.ts
 ├── .gitignore
+├── AGENTS.md
 ├── README.md
+├── COMPONENTS.md
+├── HANDOFF.md
 ├── PROJECT_MAP.md
 ├── LICENSE
 └── THIRD-PARTY.md
@@ -41,13 +72,12 @@
 
 | 想改什么 | 从哪里开始 |
 | --- | --- |
-| 组件属性、键盘操作或浮层 | 在[组件实现](src/components.tsx)修改行为，核对[公共导出](src/index.ts)，用[交互测试](tests/components.test.tsx)验证。 |
-| 主题颜色、间距、圆角或动效 | 修改[组件样式](src/styles.css)。主题范围和随系统切换的逻辑在[主题组件](src/theme.tsx)，对应[主题测试](tests/theme.test.tsx)。 |
-| 预览文案、示例状态或窄窗排版 | 修改[预览入口](preview/main.tsx)和[预览样式](preview/preview.css)。页面标题和语言在[HTML 入口](index.html)。 |
-| 构建或发布包内容 | 从[包入口、文件清单与 npm 脚本](package.json)开始。库的 ESM 和 CSS 由[库构建配置](vite.lib.config.ts)生成，声明文件由[库类型配置](tsconfig.lib.json)生成。预览使用[预览构建配置](vite.config.ts)。 |
-| 依赖或类型检查 | npm 安装时同步更新[依赖锁文件](package-lock.json)。源码、预览和测试共用[TypeScript 配置](tsconfig.json)。 |
-| 使用说明、截图或署名 | 更新[中文用法](README.md)。替换展示截图时检查 README 链接与[忽略规则](.gitignore)中的文件名。许可证见[项目许可](LICENSE)和[第三方许可](THIRD-PARTY.md)。 |
+| 单个组件的行为或样式 | 在[组件手册](COMPONENTS.md)按组件名找到实现、样式和测试。表单控件共用 `fields`，标记、提示和骨架共用 `feedback`，对话框和工具提示共用 `overlays`。 |
+| 改公开属性或新增导出 | 先改组件模块，再核对[组件导出清单](src/components.tsx)和[包入口](src/index.ts)。运行类型检查，并按 [README](README.md#接入-react-项目) 安装本地 tar 包验证。 |
+| 两套主题的颜色、尺寸或动效时长 | 改[主题变量](src/theme.css)。[Theme](src/theme.tsx) 负责作用范围和随系统切换。[公共样式入口](src/styles.css) 汇总各组件样式，最后处理窄窗、减少动态效果和系统高对比度。 |
+| 预览的组合方式或窄窗布局 | 改[示例状态](preview/main.tsx)或[页面布局](preview/preview.css)。共享控件的外观放在各自的组件样式里。标题和页面语言在 [HTML 入口](index.html)。 |
+| 验证真实交互 | `npm run build:preview` 后打开 `preview-dist/Desktop-UI-Kit-Preview.html`。[组件手册](COMPONENTS.md)给出每个组件的操作入口，[验收记录](HANDOFF.md)列出抽屉、滚动和加载动效的检查要点。 |
+| 改包清单、类型或构建产物 | 从 [package.json](package.json) 和[依赖锁文件](package-lock.json)开始。[库构建](vite.lib.config.ts)输出 ESM 与 CSS，[声明配置](tsconfig.lib.json)输出类型。[预览构建](vite.config.ts)和[离线打包脚本](scripts/offline-preview.mjs)输出网页。基础类型配置见 [tsconfig.json](tsconfig.json)。 |
+| 更新接入说明、截图或署名 | 改 [README](README.md) 和相应的[组件手册](COMPONENTS.md)条目。截图文件名需要符合[忽略规则](.gitignore)。许可见[项目许可](LICENSE)和[第三方许可](THIRD-PARTY.md)。 |
 
-运行 `npm run dev` 可以试用预览。`npm test` 执行交互和主题回归，`npm run typecheck` 检查类型。`npm run build` 将组件库写入 `dist/`，将可部署的预览写入 `preview-dist/`。
-
-移动文件或调整入口时，同步更新上面的目录树和链接。可用 `git ls-files` 对照仓库实际收录的路径。
+移动文件后，用 `git ls-files` 核对目录树和链接。

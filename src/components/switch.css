@@ -1,0 +1,33 @@
+.dk-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  width: 36px;
+  height: 22px;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--dk-switch-off);
+  cursor: pointer;
+  transition: background-color var(--dk-fast) ease-out, opacity var(--dk-fast) ease-out;
+}
+.dk-switch::before { position: absolute; inset: -4px 0; border-radius: inherit; content: ''; }
+.dk-switch[data-checked] { background: var(--dk-switch-on); }
+.dk-switch:hover:not([data-disabled], [data-checked]) { background: var(--dk-switch-off-hover); }
+.dk-switch[data-checked]:hover:not([data-disabled]) { background: var(--dk-switch-on-hover); }
+.dk-thumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 2px #0003;
+  transform: translateX(var(--dk-thumb-x, 0px)) scaleX(var(--dk-thumb-scale, 1));
+  transition: transform var(--dk-fast) var(--dk-spring);
+}
+.dk-switch[data-checked] .dk-thumb { --dk-thumb-x: 14px; }
+.dk-switch:dir(rtl)[data-checked] .dk-thumb { --dk-thumb-x: -14px; }
+.dk-switch:active:not([data-disabled]) .dk-thumb { --dk-thumb-scale: var(--dk-thumb-press); }
+.dk-switch[data-disabled] { opacity: .45; cursor: default; }
+.dk-switch[aria-busy="true"] { opacity: 1; cursor: progress; }

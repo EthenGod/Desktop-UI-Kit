@@ -60,13 +60,15 @@ function SettingsForm({ saved, onSave }: { saved: Settings; onSave: (settings: S
   return (
     <Panel title="设置表单">
       <form onSubmit={save}>
-        <SettingRow title="显示分组说明">
-          <Switch label="显示分组说明" checked={draft.showDetails}
-            onCheckedChange={checked => edit({ showDetails: checked })} />
-        </SettingRow>
-        <SettingRow title="共享设置" description="当前示例仅保存在本页。">
-          <Switch label="共享设置" disabled />
-        </SettingRow>
+        <div className="catalog-setting-rows">
+          <SettingRow title="显示分组说明">
+            <Switch label="显示分组说明" checked={draft.showDetails}
+              onCheckedChange={checked => edit({ showDetails: checked })} />
+          </SettingRow>
+          <SettingRow title="共享设置" description="当前示例仅保存在本页。">
+            <Switch label="共享设置" disabled />
+          </SettingRow>
+        </div>
         <div className="catalog-fields">
           <TextField label="刷新间隔（秒）" value={draft.interval} inputMode="numeric"
             autoComplete="off" onChange={event => edit({ interval: event.target.value })}
@@ -101,18 +103,16 @@ function GroupList({ selected, showDetails }: { selected: string; showDetails: b
   const [loading, setLoading] = useState(false)
 
   return (
-    <Panel title="列表与加载">
-      <div className="catalog-list-header">
-        <span>组件分组</span>
-        <Tooltip label="切换分组列表与加载骨架">
-          <Button size="small" aria-pressed={loading} onClick={() => setLoading(value => !value)}>
-            {loading ? '显示列表' : '预览加载'}
-          </Button>
-        </Tooltip>
-      </div>
+    <Panel title="列表与加载" action={
+      <Tooltip label="切换分组列表与加载骨架">
+        <Button size="small" aria-pressed={loading} onClick={() => setLoading(value => !value)}>
+          {loading ? '显示列表' : '预览加载'}
+        </Button>
+      </Tooltip>
+    }>
       <div className="catalog-list-body">
-        {loading ? <Skeleton label="正在加载分组" rows={4} /> : (
-          <ScrollArea label="组件分组列表">
+        <ScrollArea label={loading ? '加载预览' : '组件分组列表'}>
+          <Skeleton label="正在加载分组" rows={4} loading={loading}>
             <ul className="catalog-entry-list">
               {groups.map(group => (
                 <li key={group.id}>
@@ -123,8 +123,8 @@ function GroupList({ selected, showDetails }: { selected: string; showDetails: b
                 </li>
               ))}
             </ul>
-          </ScrollArea>
-        )}
+          </Skeleton>
+        </ScrollArea>
       </div>
     </Panel>
   )
@@ -139,65 +139,70 @@ function Preview() {
 
   return (
     <Theme theme={theme} mode={mode}>
-      <main className="catalog-page">
-        <div className="catalog">
-          <header className="catalog-header">
-            <div>
-              <h1>Desktop UI Kit</h1>
-              <p>预览设置项、表单与浮层。更改仅在本页生效。</p>
-            </div>
-            <div className="catalog-controls">
-              <SegmentedControl label="组件外观" value={theme} options={themes}
-                onChange={setTheme} />
-              <SegmentedControl label="显示模式" value={mode} options={modes}
-                onChange={setMode} />
-            </div>
-          </header>
+      <ScrollArea label="组件预览" className="catalog-window" persistent>
+        <main className="catalog-page">
+          <div className="catalog">
+            <header className="catalog-header">
+              <div>
+                <h1>Desktop UI Kit</h1>
+                <p>预览设置项、表单与浮层。更改仅在本页生效。</p>
+              </div>
+              <div className="catalog-controls">
+                <SegmentedControl label="组件外观" value={theme} options={themes}
+                  onChange={setTheme} />
+                <SegmentedControl label="显示模式" value={mode} options={modes}
+                  onChange={setMode} />
+              </div>
+            </header>
 
-          <div className="catalog-grid">
-            <SettingsForm saved={saved} onSave={setSaved} />
-            <GroupList selected={saved.group} showDetails={saved.showDetails} />
+            <div className="catalog-grid">
+              <div className="catalog-column">
+                <SettingsForm saved={saved} onSave={setSaved} />
 
-            <Panel title="弹窗与抽屉">
-              <SettingRow title="设置摘要" description="查看上次保存的值。">
-                <Dialog trigger="打开弹窗" title="已保存的设置">
-                  <dl className="catalog-details">
-                    <div><dt>显示分组说明</dt><dd>{saved.showDetails ? '开启' : '关闭'}</dd></div>
-                    <div><dt>刷新间隔</dt><dd>{saved.interval} 秒</dd></div>
-                    <div><dt>默认分组</dt><dd>{groupName}</dd></div>
+                <Panel title="弹窗与抽屉">
+                  <SettingRow title="设置摘要" description="查看上次保存的值。">
+                    <Dialog trigger="打开弹窗" title="已保存的设置">
+                      <dl className="catalog-details">
+                        <div><dt>显示分组说明</dt><dd>{saved.showDetails ? '开启' : '关闭'}</dd></div>
+                        <div><dt>刷新间隔</dt><dd>{saved.interval} 秒</dd></div>
+                        <div><dt>默认分组</dt><dd>{groupName}</dd></div>
+                      </dl>
+                    </Dialog>
+                  </SettingRow>
+                  <SettingRow title="主题规格" description="查看当前外观的字体、尺寸和动效。">
+                    <Dialog trigger="打开抽屉" variant="sheet" title="主题规格"
+                      description={isGrayBlue ? '灰蓝' : '岩灰靛蓝'}>
+                      <dl className="catalog-details">
+                        <div><dt>正文字体</dt><dd>Segoe UI / Microsoft YaHei UI</dd></div>
+                        <div><dt>标题 / 正文 / 辅文</dt><dd>{isGrayBlue ? '24' : '20'} / 14 / 12 px</dd></div>
+                        <div><dt>设置行最小高度</dt><dd>{isGrayBlue ? '40' : '68'} px</dd></div>
+                        <div><dt>控件 / 面板圆角</dt><dd>8 / 12 px</dd></div>
+                        <div><dt>反馈 / 进入 / 退出</dt><dd>150 / 250 / 200 ms</dd></div>
+                      </dl>
+                    </Dialog>
+                  </SettingRow>
+                </Panel>
+              </div>
+              <div className="catalog-column">
+                <GroupList selected={saved.group} showDetails={saved.showDetails} />
+                <Panel title="主题色">
+                  <dl className="catalog-colors">
+                    {colors.map(color => (
+                      <div key={color.token}>
+                        <dt>
+                          <span aria-hidden="true" style={{ backgroundColor: 'var(' + color.token + ')' }} />
+                          {color.label}
+                        </dt>
+                        <dd><code>{color.token}</code></dd>
+                      </div>
+                    ))}
                   </dl>
-                </Dialog>
-              </SettingRow>
-              <SettingRow title="主题规格" description="查看当前外观的字体、尺寸和动效。">
-                <Dialog trigger="打开抽屉" variant="sheet" title="主题规格"
-                  description={isGrayBlue ? '灰蓝' : '岩灰靛蓝'}>
-                  <dl className="catalog-details">
-                    <div><dt>正文字体</dt><dd>Segoe UI / Microsoft YaHei UI</dd></div>
-                    <div><dt>标题 / 正文 / 辅文</dt><dd>{isGrayBlue ? '24' : '20'} / 14 / 12 px</dd></div>
-                    <div><dt>设置行最小高度</dt><dd>{isGrayBlue ? '40' : '68'} px</dd></div>
-                    <div><dt>控件 / 面板圆角</dt><dd>8 / 12 px</dd></div>
-                    <div><dt>反馈 / 进入 / 退出</dt><dd>150 / 250 / 200 ms</dd></div>
-                  </dl>
-                </Dialog>
-              </SettingRow>
-            </Panel>
-
-            <Panel title="主题色">
-              <dl className="catalog-colors">
-                {colors.map(color => (
-                  <div key={color.token}>
-                    <dt>
-                      <span aria-hidden="true" style={{ backgroundColor: 'var(' + color.token + ')' }} />
-                      {color.label}
-                    </dt>
-                    <dd><code>{color.token}</code></dd>
-                  </div>
-                ))}
-              </dl>
-            </Panel>
+                </Panel>
+              </div>
+            </div>
           </div>
-        </div>
-      </main>
+        </main>
+      </ScrollArea>
     </Theme>
   )
 }

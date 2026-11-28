@@ -2,7 +2,7 @@
 
 用于桌面设置页的 React 组件库。按钮、设置行、表单和浮层提供灰蓝与岩灰靛蓝两套外观，均可跟随系统切换明暗模式。
 
-维护组件、主题或预览时，可在[项目地图](PROJECT_MAP.md)查找目录树和常见改动入口。
+[组件手册](COMPONENTS.md)整理了 14 个公共组件的用法、状态、动效和测试入口。维护项目时可从[项目地图](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/PROJECT_MAP.md)查找对应文件。
 
 ## 本地预览
 
@@ -55,19 +55,17 @@ export function Preferences() {
 | 设置行 | 最小高度 40px，上下内距 8px | 最小高度 68px，上下内距 16px |
 | 窗口标题 | 24px | 20px |
 
-两套外观共享 14px 正文、12px 辅文和 36×22px 开关，均可使用居中对话框或贴边抽屉。控件反馈、进入和退出的动效时长分别为 150ms、250ms 和 200ms。[灰蓝浅色预览（1100px）](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/output/playwright/gray-blue-light.png) · [岩灰靛蓝深色预览（320px）](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/output/playwright/slate-indigo-dark-narrow.png)
+两套外观共享 14 px 正文、12 px 辅文和 36×22 px 开关，均可使用居中对话框或贴边抽屉。按钮状态过渡为 150 ms，抽屉进入为 250 ms、退出为 200 ms，均响应系统的减少动态效果设置。[灰蓝浅色预览（1100px）](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/output/playwright/gray-blue-light.png) / [岩灰靛蓝深色下拉菜单（320px）](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/output/playwright/slate-indigo-dark-narrow.png)
 
 ## 组件速查
 
-| 组件 | 用法 |
+| 用途 | 组件 |
 | --- | --- |
-| `Panel`、`SettingRow` | `title` 命名分组或设置项，行末放操作控件。 |
-| `Button`、`Switch` | 按钮可选 `primary`、`outline`、`ghost`。等待异步结果时传 `pending` 防止重复操作。开关用 `label` 命名。 |
-| `TextField`、`SelectField` | 均接受原生输入或选择控件的属性。文本框的 `description` 与 `error` 会关联到输入项。 |
-| `SegmentedControl` | 传入 `options`、`value`、`onChange`，用方向键切换。 |
-| `Badge`、`Notice`、`Skeleton` | 标记短状态、通报操作结果、占位等待加载。提示可通过 `actions` 放置操作。 |
-| `Dialog`、`Tooltip` | `Dialog` 的 `trigger` 是按钮内容，`variant="sheet"` 打开抽屉。需要在保存后关闭时传 `open` 和 `onOpenChange`。工具提示包住可聚焦控件。 |
-| `ScrollArea` | 用 `label` 命名可聚焦的滚动区域，将长列表作为子元素传入。 |
+| 主题与布局 | [Theme](COMPONENTS.md#theme)、[Panel](COMPONENTS.md#panel)、[SettingRow](COMPONENTS.md#settingrow) |
+| 操作 | [Button](COMPONENTS.md#button)、[Switch](COMPONENTS.md#switch) |
+| 表单 | [TextField](COMPONENTS.md#textfield)、[SelectField](COMPONENTS.md#selectfield)、[SegmentedControl](COMPONENTS.md#segmentedcontrol) |
+| 反馈 | [Badge](COMPONENTS.md#badge)、[Notice](COMPONENTS.md#notice)、[Skeleton](COMPONENTS.md#skeleton) |
+| 滚动与浮层 | [ScrollArea](COMPONENTS.md#scrollarea)、[Dialog](COMPONENTS.md#dialog)、[Tooltip](COMPONENTS.md#tooltip) |
 
 ## 构建与测试
 
@@ -77,8 +75,8 @@ npm test
 npm run build
 ```
 
-`dist/` 包含 ESM、TypeScript 声明和样式表，`preview-dist/` 是可用静态服务器打开的预览。
+`dist/` 包含 ESM、TypeScript 声明和样式表。直接用 Edge 或 Chrome 打开 `preview-dist/Desktop-UI-Kit-Preview.html` 即可离线试用，也可将 `preview-dist/` 部署到静态服务器。
 
 ## 技术与许可
 
-配色使用 Radix Colors。选择框和滚动区使用浏览器原生控件，按钮、开关、工具提示和模态浮层由 Base UI 提供交互行为。项目采用 GPL-3.0-only。[项目许可](LICENSE) · [第三方许可](THIRD-PARTY.md)
+配色使用 Radix Colors。选择框保留原生表单行为，支持 `appearance: base-select` 的浏览器会按主题绘制菜单。滚动区使用原生视口，Base UI 提供可拖动的滚动条，以及按钮、开关、工具提示和模态浮层的交互行为。项目采用 GPL-3.0-only。[项目许可](LICENSE) / [第三方许可](THIRD-PARTY.md)
