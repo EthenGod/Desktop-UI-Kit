@@ -58,7 +58,7 @@
 │   ├── range-field.test.tsx
 │   └── theme.test.tsx
 ├── output/             # 存放本地预览验收资料。
-│   └── playwright/     # 保留 README 引用的主题截图。
+│   └── playwright/     # 保留项目文档引用的主题截图。
 │       ├── gray-blue-light.png
 │       ├── slate-indigo-dark-narrow.png
 │       └── graphite-sky-dark.png
@@ -91,6 +91,6 @@
 | 预览的组合方式或窄窗布局 | 改[示例状态](preview/main.tsx)、[排版试用](preview/type-sample.tsx)或[页面布局](preview/preview.css)。共享控件的外观放在各自的组件样式里。标题和页面语言在 [HTML 入口](index.html)。 |
 | 验证真实交互 | `npm run build:preview` 后打开 `preview-dist/Desktop-UI-Kit-Preview.html`。[组件手册](COMPONENTS.md)给出每个组件的操作入口，[验收记录](HANDOFF.md)列出抽屉、滚动和加载动效的检查要点。 |
 | 改包清单、类型或构建产物 | 从 [package.json](package.json) 和[依赖锁文件](package-lock.json)开始。[库构建](vite.lib.config.ts)输出 ESM 与 CSS，[声明配置](tsconfig.lib.json)输出类型。[预览构建](vite.config.ts)和[离线打包脚本](scripts/offline-preview.mjs)输出网页。基础类型配置见 [tsconfig.json](tsconfig.json)。 |
-| 更新接入说明、截图或署名 | 改 [README](README.md) 和相应的[组件手册](COMPONENTS.md)条目。截图文件名需要符合[忽略规则](.gitignore)。许可见[项目许可](LICENSE)和[第三方许可](THIRD-PARTY.md)。 |
+| 更新接入说明、截图或署名 | 改 [README](README.md) 和相应的[组件手册](COMPONENTS.md)条目。在当前分支打开[石墨天青排版截图](output/playwright/graphite-sky-dark.png)核对预览。截图文件名需要符合[忽略规则](.gitignore)。许可见[项目许可](LICENSE)和[第三方许可](THIRD-PARTY.md)。 |
 
 移动文件后，用 `git ls-files` 核对目录树和链接。

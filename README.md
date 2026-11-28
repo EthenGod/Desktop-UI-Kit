@@ -57,7 +57,7 @@ export function Preferences() {
 | 设置行 | 最小高度 40px，上下内距 8px | 最小高度 68px，上下内距 16px | 最小高度 52px，上下内距 12px |
 | 窗口标题 | 24px | 20px | 26px |
 
-三套外观共享 14 px 正文、12 px 辅文和 36×22 px 开关，均可使用居中对话框或贴边抽屉。按钮状态过渡为 150 ms，抽屉进入为 250 ms、退出为 200 ms，均响应系统的减少动态效果设置。[灰蓝浅色预览（1100px）](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/output/playwright/gray-blue-light.png) / [岩灰靛蓝深色下拉菜单（320px）](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/output/playwright/slate-indigo-dark-narrow.png) / [石墨天青深色排版示例（1100px）](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/output/playwright/graphite-sky-dark.png)
+三套外观共享 14 px 正文、12 px 辅文和 36×22 px 开关，均可使用居中对话框或贴边抽屉。按钮状态过渡为 150 ms，抽屉进入为 250 ms、退出为 200 ms，均响应系统的减少动态效果设置。[灰蓝浅色预览（1100px）](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/output/playwright/gray-blue-light.png) / [岩灰靛蓝深色下拉菜单（320px）](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/output/playwright/slate-indigo-dark-narrow.png)
 
 ## 组件速查
 
