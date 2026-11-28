@@ -1,4 +1,5 @@
 import { useId, useLayoutEffect, useRef } from 'react'
+import { GlassLight } from './glass-surface.js'
 import { cx } from './class-name.js'
 
 export function SegmentedControl<Value extends string>({ label, name, className, value, options, onChange }: {
@@ -36,5 +37,6 @@ export function SegmentedControl<Value extends string>({ label, name, className,
   return <fieldset className={cx('dk-segmented', className)}><legend>{label}</legend><div ref={track} className="dk-segments">
     {options.map(option => <label key={option.value}><input type="radio" name={name ?? id} value={option.value}
       checked={value === option.value} disabled={option.disabled} onChange={() => onChange(option.value)} /><span>{option.label}</span></label>)}
+    <GlassLight />
   </div></fieldset>
 }

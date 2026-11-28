@@ -1,5 +1,6 @@
 import { Tabs as BaseTabs } from '@base-ui/react/tabs'
 import type { ReactNode } from 'react'
+import { GlassLight } from './glass-surface.js'
 import { cx } from './class-name.js'
 
 export type TabsProps = {
@@ -22,6 +23,7 @@ export function Tabs({ label, items, value, defaultValue, onValueChange, classNa
           </BaseTabs.Tab>
         ))}
         <BaseTabs.Indicator className="dk-tab-marker" />
+        <GlassLight />
       </BaseTabs.List>
       {items.map(item => (
         <BaseTabs.Panel key={item.value} value={item.value} keepMounted className="dk-tab-page">

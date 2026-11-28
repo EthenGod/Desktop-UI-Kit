@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Disclosure, Panel, RangeField, Tabs } from '../src'
+import { Disclosure, GlassSurface, Panel, RangeField, Tabs } from '../src'
 
 export function TypeSample() {
   const [size, setSize] = useState(22)
@@ -22,9 +22,11 @@ export function TypeSample() {
             </dl>
           </Disclosure>
         </div>
-        <div className="catalog-type-paper">
-          <small>纸灯样张</small>
-          <p style={{ fontSize: size, letterSpacing: tracking }}>给桌角折一盏灯。</p>
+        <div className="catalog-type-stage">
+          <GlassSurface className="catalog-type-paper">
+            <small>纸灯样张</small>
+            <p style={{ fontSize: size, letterSpacing: tracking }}>给桌角折一盏灯。</p>
+          </GlassSurface>
         </div>
       </div>
     </Panel>

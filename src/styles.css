@@ -10,6 +10,7 @@
 @import './components/tabs.css';
 @import './components/disclosure.css';
 @import './components/range-field.css';
+@import './components/glass-surface.css';
 
 .dk-panel, .dk-badge, .dk-segments {
   transition: background-color var(--dk-fast) ease-out, color var(--dk-fast) ease-out,

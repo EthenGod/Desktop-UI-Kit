@@ -1,7 +1,7 @@
 {
   "name": "@ethengod/desktop-ui-kit",
   "version": "0.1.0",
-  "description": "桌面设置页的 React 组件库，提供灰蓝、岩灰靛蓝和石墨天青三套外观。",
+  "description": "桌面设置页的 React 组件库，提供「默认（新）」「默认」「玻璃」三套外观。",
   "private": true,
   "type": "module",
   "license": "GPL-3.0-only",

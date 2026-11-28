@@ -8,11 +8,19 @@
 
 ### Theme
 
-`<Theme theme="slate-indigo" mode="system">{children}</Theme>` 为一块界面设置配色。默认外观为灰蓝，`gray-blue`、`slate-indigo`、`graphite-sky` 分别对应灰蓝、岩灰靛蓝和石墨天青。`mode` 默认跟随系统，也可固定为 `light` 或 `dark`。
+`<Theme theme="slate-indigo" mode="system">{children}</Theme>` 为一块界面设置配色。`gray-blue`、`slate-indigo`、`graphite-sky` 分别对应「默认（新）」「默认」「玻璃」。省略 `theme` 时使用「默认（新）」。`mode` 默认跟随系统，也可固定为 `light` 或 `dark`。
 
 并排或嵌套放置的主题可以独立切换。弹窗、抽屉和提示跟随最近的主题容器。共用的颜色、圆角、字号和动效时长定义在主题变量中。系统开启「减少动态效果」后，组件直接切换状态。
 
-在预览中切换「组件外观」和「显示模式」，再打开「主题规格」对照浮层配色。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/theme.tsx) / [主题变量](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/theme.css) / [无障碍样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/styles.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/theme.test.tsx)
+在预览中切换「组件」和「显示模式」，再打开「主题规格」对照浮层配色。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/theme.tsx) / [主题变量](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/theme.css) / [无障碍样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/styles.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/theme.test.tsx)
+
+### GlassSurface
+
+`<Theme theme="graphite-sky"><GlassSurface className="sample">{children}</GlassSurface></Theme>` 把内容放在玻璃表面上。可用 `className` 或 `style` 设置内距和尺寸。放在有纹理或色块的背景上时，透过边缘可以看到背景线条弯折，表面上的文字保持清晰。另两套组件显示各自的普通面板。
+
+移动指针可观察局部高光，按下时光圈从触点向外扩散。玻璃页签和分段选择的选中层随选项滑动，拖动数值滑杆时滑块随方向轻微倾斜、拉伸，松手复位。键盘沿用各控件的焦点和按键。减少动态效果时保留静态材质，增加对比度或减少透明度时使用实色表面。
+
+在「排版试用」切换「组件」查看样张。实现和材质样式在 `src/components/glass-surface.tsx`、`src/components/glass-surface.css`。运行 `npm test -- tests/glass-surface.test.tsx` 检查主题隔离、指针反馈和系统偏好切换。
 
 ## 布局
 
@@ -26,7 +34,7 @@
 
 `<SettingRow title="显示说明" description="在列表中显示分组说明。"><Switch label="显示说明" /></SettingRow>` 将文字和操作排在同一行。`description` 可省略，子控件自行提供可访问名称和交互状态。
 
-灰蓝的行高至少为 40 px，岩灰靛蓝至少为 68 px，石墨天青至少为 52 px。窄窗允许操作区换行。行内动效由按钮或开关负责。在「设置表单」切换主题，检查说明文字与控件的对齐。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/layout.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/layout.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/layout.test.tsx)
+「默认（新）」的行高至少为 40 px，「默认」为 68 px，「玻璃」为 52 px。窄窗允许操作区换行。行内动效由按钮或开关负责。在「设置表单」切换主题，检查说明文字与控件的对齐。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/layout.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/layout.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/layout.test.tsx)
 
 ### Tabs
 
@@ -39,7 +47,7 @@
 ]} />
 ```
 
-传 `value` 和 `onValueChange` 可由外部控制，`null` 表示没有选中页。方向键移动焦点并打开可用页，禁用项可聚焦并读出状态。选中下划线随页签移动，新面板淡入。切回上一页时保留其中的输入。
+传 `value` 和 `onValueChange` 可由外部控制，`null` 表示没有选中页。方向键移动焦点并打开可用页，禁用项可聚焦并读出状态。选中标记随页签移动，新面板淡入。「玻璃」使用覆盖页签的半透明选中层，其余两套使用下划线。切回上一页时保留其中的输入。
 
 在「排版试用」切换字号和字距。实现和样式在 `src/components/tabs.tsx`、`tabs.css`。运行 `npm test -- tests/tabs.test.tsx` 检查键盘、受控值和状态保留。
 
@@ -87,7 +95,7 @@
 
 `<SegmentedControl label="显示模式" options={modes} value={mode} onChange={setMode} />`。`options` 中每项包含唯一的字符串 `value`、显示文字 `label`，可选 `disabled`。`onChange` 直接收到选中值。可用 `name` 指定单选组的表单字段名。
 
-三套主题均为 11 px 外圆角和 8 px 内圆角。常态边框透明，键盘焦点描边为 2 px。选中底色随选项平移，时长 180 ms。在「组件外观」和「显示模式」上分别按方向键，检查每组只保留一个选中项。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/segmented-control.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/segmented-control.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/segmented-control.test.tsx)
+三套主题均为 11 px 外圆角和 8 px 内圆角。常态边框透明，键盘焦点描边为 2 px。选中底色随选项平移，时长 180 ms。在「组件」和「显示模式」上分别按方向键，检查每组只保留一个选中项。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/segmented-control.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/segmented-control.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/segmented-control.test.tsx)
 
 ### RangeField
 
@@ -123,7 +131,7 @@
 
 `<ScrollArea label="分组列表" persistent>{list}</ScrollArea>` 提供带名称的原生滚动视口。默认最大高度为 10rem，可在容器上设置 `--dk-scroll-max-height`。有溢出时支持滚轮、键盘和拖动滑块。
 
-灰蓝内嵌滚动区在滚动、移动滑块上的指针或键盘聚焦时显现。传入 `persistent` 可在有溢出时持续显示。岩灰靛蓝默认持续显示。滚动条淡入和淡出时，内容边距同步过渡。溢出消失后，滑块在淡出期间保留上一帧的位置和尺寸。
+「默认（新）」和「玻璃」的内嵌滚动区在滚动、移动滑块上的指针或键盘聚焦时显现。传入 `persistent` 可在有溢出时持续显示。「默认」的滚动条持续显示。滚动条淡入和淡出时，内容边距同步过渡。溢出消失后，滑块在淡出期间保留上一帧的位置和尺寸。
 
 在「列表与加载」拖动滑块。调整窗口直到页面滚动条刚好消失，马上反向调整，观察滑块和内容回中的连续性。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/scroll-area.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/scroll-area.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/scroll-area.test.tsx)
 

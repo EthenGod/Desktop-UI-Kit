@@ -10,9 +10,9 @@ import './preview.css'
 import { TypeSample } from './type-sample'
 
 const themes = [
-  { value: 'gray-blue', label: '灰蓝', titleSize: 24, rowHeight: 40, radii: '8 / 12' },
-  { value: 'slate-indigo', label: '岩灰靛蓝', titleSize: 20, rowHeight: 68, radii: '8 / 12' },
-  { value: 'graphite-sky', label: '石墨天青', titleSize: 26, rowHeight: 52, radii: '12 / 16' },
+  { value: 'gray-blue', label: '默认（新）', titleSize: 24, rowHeight: 40, radii: '8 / 12' },
+  { value: 'slate-indigo', label: '默认', titleSize: 20, rowHeight: 68, radii: '8 / 12' },
+  { value: 'graphite-sky', label: '玻璃', titleSize: 26, rowHeight: 52, radii: '12 / 16' },
 ] as const
 const modes = [
   { value: 'system', label: '随系统' },
@@ -150,7 +150,7 @@ function Preview() {
                 <p>预览排版、表单与浮层。更改仅在本页生效。</p>
               </div>
               <div className="catalog-controls">
-                <SegmentedControl label="组件外观" value={theme} options={themes}
+                <SegmentedControl label="组件" value={theme} options={themes}
                   onChange={setTheme} />
                 <SegmentedControl label="显示模式" value={mode} options={modes}
                   onChange={setMode} />

@@ -1,5 +1,6 @@
 import { Collapsible } from '@base-ui/react/collapsible'
 import type { ReactNode } from 'react'
+import { GlassLight } from './glass-surface.js'
 import { cx } from './class-name.js'
 
 export type DisclosureProps = {
@@ -16,7 +17,7 @@ export function Disclosure({ label, children, className, ...props }: DisclosureP
   return (
     <Collapsible.Root {...props} className={cx('dk-disclosure', className)}>
       <Collapsible.Trigger className="dk-disclosure-toggle">
-        {label}<span aria-hidden="true" className="dk-disclosure-chevron" />
+        {label}<span aria-hidden="true" className="dk-disclosure-chevron" /><GlassLight />
       </Collapsible.Trigger>
       <Collapsible.Panel className="dk-disclosure-panel" keepMounted
         render={(panelProps, state) => <div {...panelProps} inert={!state.open} />}>

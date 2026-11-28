@@ -72,6 +72,16 @@
   padding: var(--dk-row-inset);
 }
 .catalog-type-controls { display: grid; align-content: start; gap: 8px; }
+.catalog-type-stage { display: grid; min-inline-size: 0; }
+@scope ([data-dk-theme="graphite-sky"]) to ([data-dk-theme]) {
+  .catalog-type-stage {
+    padding: clamp(12px, 2vw, 24px);
+    border-radius: var(--dk-radius);
+    background:
+      repeating-linear-gradient(119deg, transparent 0 15px, color-mix(in srgb, var(--dk-accent) 28%, transparent) 15px 18px),
+      linear-gradient(119deg, var(--sky-3) 0 26%, var(--sky-7) 26% 48%, var(--mauve-4) 48% 72%, var(--sky-5) 72%);
+  }
+}
 .catalog-type-paper {
   display: grid;
   align-content: center;

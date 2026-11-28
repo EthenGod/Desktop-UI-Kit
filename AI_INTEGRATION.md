@@ -61,7 +61,7 @@ export function DisplaySettings({ showDetails, onShowDetailsChange }: Props) {
 }
 ```
 
-`Theme` 包住试点区域即可。灰蓝用 `gray-blue`，岩灰靛蓝用 `slate-indigo`，石墨天青用 `graphite-sky`。`mode="system"` 跟随系统，固定明暗可设为 `light` 或 `dark`。
+`Theme` 包住试点区域即可。「默认（新）」用 `gray-blue`，「默认」用 `slate-indigo`，「玻璃」用 `graphite-sky`。`mode="system"` 跟随系统，固定明暗可设为 `light` 或 `dark`。
 
 | 页面已有内容 | 接入时如何保留行为 |
 | --- | --- |
