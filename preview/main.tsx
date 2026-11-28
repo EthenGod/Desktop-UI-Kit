@@ -148,7 +148,7 @@ function Preview() {
                 <p>预览设置项、表单与浮层。更改仅在本页生效。</p>
               </div>
               <div className="catalog-controls">
-                <SegmentedControl label="组件外观" value={theme} options={themes}
+                <SegmentedControl label="组件外观" className="catalog-appearance" value={theme} options={themes}
                   onChange={setTheme} />
                 <SegmentedControl label="显示模式" value={mode} options={modes}
                   onChange={setMode} />

@@ -34,6 +34,7 @@
 ├── vite.lib.config.ts
 ├── .gitignore
 ├── README.md
+├── HANDOFF.md
 ├── PROJECT_MAP.md
 ├── LICENSE
 └── THIRD-PARTY.md

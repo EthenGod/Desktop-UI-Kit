@@ -61,9 +61,10 @@ export function SelectField({ label, id, children, ...props }: ComponentProps<'s
   </div>
 }
 
-export function SegmentedControl<Value extends string>({ label, name, value, options, onChange }: {
+export function SegmentedControl<Value extends string>({ label, name, className, value, options, onChange }: {
   label: string
   name?: string
+  className?: string
   value: Value
   options: ReadonlyArray<{ value: Value; label: string; disabled?: boolean }>
   onChange: (value: Value) => void
@@ -92,7 +93,7 @@ export function SegmentedControl<Value extends string>({ label, name, value, opt
     return () => observer.disconnect()
   }, [value, options])
 
-  return <fieldset className="dk-segmented"><legend>{label}</legend><div ref={track} className="dk-segments">
+  return <fieldset className={cx('dk-segmented', className)}><legend>{label}</legend><div ref={track} className="dk-segments">
     {options.map(option => <label key={option.value}><input type="radio" name={name ?? id} value={option.value}
       checked={value === option.value} disabled={option.disabled} onChange={() => onChange(option.value)} /><span>{option.label}</span></label>)}
   </div></fieldset>
