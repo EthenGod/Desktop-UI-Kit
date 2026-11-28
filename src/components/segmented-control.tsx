@@ -66,7 +66,7 @@ export function SegmentedControl<Value extends string>({ label, name, className,
       choose(enabled[next].value)
     }
     return <fieldset className={cx('dk-segmented', className)}><legend id={id}>{label}</legend>
-      <div className="dk-segments" ref={track} role="radiogroup" aria-labelledby={id}>
+      <div key="glass" className="dk-segments" ref={track} role="radiogroup" aria-labelledby={id}>
         <GlassSelection />
         {options.map(option => <button key={option.value} type="button" role="radio"
           aria-checked={value === option.value} disabled={option.disabled} tabIndex={option === active ? 0 : -1}
@@ -76,7 +76,7 @@ export function SegmentedControl<Value extends string>({ label, name, className,
       {name && enabled.some(option => option.value === value) && <input type="hidden" name={name} value={value} />}
     </fieldset>
   }
-  return <fieldset className={cx('dk-segmented', className)}><legend>{label}</legend><div ref={track} className="dk-segments">
+  return <fieldset className={cx('dk-segmented', className)}><legend>{label}</legend><div key="native" ref={track} className="dk-segments">
     {options.map(option => <label key={option.value}><input type="radio" name={name ?? id} value={option.value}
       checked={value === option.value} disabled={option.disabled} onChange={() => choose(option.value)} /><span>{option.label}</span></label>)}
   </div></fieldset>
