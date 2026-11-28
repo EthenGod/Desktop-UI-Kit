@@ -60,13 +60,15 @@ function SettingsForm({ saved, onSave }: { saved: Settings; onSave: (settings: S
   return (
     <Panel title="设置表单">
       <form onSubmit={save}>
-        <SettingRow title="显示分组说明">
-          <Switch label="显示分组说明" checked={draft.showDetails}
-            onCheckedChange={checked => edit({ showDetails: checked })} />
-        </SettingRow>
-        <SettingRow title="共享设置" description="当前示例仅保存在本页。">
-          <Switch label="共享设置" disabled />
-        </SettingRow>
+        <div className="catalog-setting-rows">
+          <SettingRow title="显示分组说明">
+            <Switch label="显示分组说明" checked={draft.showDetails}
+              onCheckedChange={checked => edit({ showDetails: checked })} />
+          </SettingRow>
+          <SettingRow title="共享设置" description="当前示例仅保存在本页。">
+            <Switch label="共享设置" disabled />
+          </SettingRow>
+        </div>
         <div className="catalog-fields">
           <TextField label="刷新间隔（秒）" value={draft.interval} inputMode="numeric"
             autoComplete="off" onChange={event => edit({ interval: event.target.value })}
@@ -101,18 +103,16 @@ function GroupList({ selected, showDetails }: { selected: string; showDetails: b
   const [loading, setLoading] = useState(false)
 
   return (
-    <Panel title="列表与加载">
-      <div className="catalog-list-header">
-        <span>组件分组</span>
-        <Tooltip label="切换分组列表与加载骨架">
-          <Button size="small" aria-pressed={loading} onClick={() => setLoading(value => !value)}>
-            {loading ? '显示列表' : '预览加载'}
-          </Button>
-        </Tooltip>
-      </div>
+    <Panel title="列表与加载" action={
+      <Tooltip label="切换分组列表与加载骨架">
+        <Button size="small" aria-pressed={loading} onClick={() => setLoading(value => !value)}>
+          {loading ? '显示列表' : '预览加载'}
+        </Button>
+      </Tooltip>
+    }>
       <div className="catalog-list-body">
-        {loading ? <Skeleton label="正在加载分组" rows={4} /> : (
-          <ScrollArea label="组件分组列表">
+        <ScrollArea label={loading ? '加载预览' : '组件分组列表'}>
+          {loading ? <Skeleton label="正在加载分组" rows={4} /> : (
             <ul className="catalog-entry-list">
               {groups.map(group => (
                 <li key={group.id}>
@@ -123,8 +123,8 @@ function GroupList({ selected, showDetails }: { selected: string; showDetails: b
                 </li>
               ))}
             </ul>
-          </ScrollArea>
-        )}
+          )}
+        </ScrollArea>
       </div>
     </Panel>
   )
@@ -139,7 +139,7 @@ function Preview() {
 
   return (
     <Theme theme={theme} mode={mode}>
-      <ScrollArea label="组件预览" className="catalog-window">
+      <ScrollArea label="组件预览" className="catalog-window" persistent>
         <main className="catalog-page">
           <div className="catalog">
             <header className="catalog-header">
