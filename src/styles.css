@@ -19,6 +19,7 @@
   --dk-surface: var(--gray-2);
   --dk-subtle: var(--gray-3);
   --dk-hover: var(--gray-4);
+  --dk-shimmer: rgb(255 255 255 / 56%);
   --dk-border: var(--gray-6);
   --dk-control-border: var(--gray-7);
   --dk-hover-border: var(--gray-8);
@@ -89,6 +90,7 @@
 }
 :where(:root.dark, :root.dark-theme, [data-dk-mode="dark"], [data-dk-theme].dark) {
   color-scheme: dark;
+  --dk-shimmer: rgb(255 255 255 / 12%);
   --dk-solid-ink: var(--gray-1);
 }
 :where([data-dk-theme="slate-indigo"], [data-dk-theme="audio"]) {
@@ -320,7 +322,7 @@
     box-shadow var(--dk-fast) ease-out;
 }
 .dk-field :is(input, select):where(:enabled:hover:not(:focus, [aria-invalid="true"])) { border-color: var(--dk-hover-border); }
-.dk-field input:focus {
+.dk-field :is(input:focus, select:open) {
   --dk-field-ring: var(--dk-focus);
   border-color: var(--dk-field-ring);
   box-shadow: 0 0 0 var(--dk-input-ring-width) var(--dk-field-ring);
@@ -343,7 +345,6 @@
     cursor: pointer;
   }
   select[data-dk-picker]:disabled { cursor: default; }
-  .dk-field select[data-dk-picker]:open { border-color: var(--dk-accent); }
   select[data-dk-picker]::picker-icon {
     content: '';
     inline-size: 7px;
@@ -353,7 +354,7 @@
     border: solid var(--dk-muted);
     border-width: 0 1.5px 1.5px 0;
     transform: translateY(-2px) rotate(45deg);
-    transition: transform var(--dk-fast) var(--dk-spring);
+    transition: transform var(--dk-slide) cubic-bezier(.36, 0, .24, 1);
   }
   select[data-dk-picker]:open::picker-icon { transform: translateY(2px) rotate(225deg); }
   select[data-dk-picker]::picker(select) {
@@ -409,7 +410,16 @@
   select[data-dk-picker] option:enabled:is(:hover, :focus-visible) { background: var(--dk-hover); }
   select[data-dk-picker] option:focus-visible { outline: 2px solid var(--dk-focus); outline-offset: -2px; }
   select[data-dk-picker] option:disabled { color: var(--dk-muted); cursor: default; }
-  select[data-dk-picker] option::checkmark { order: 1; margin-inline-start: auto; }
+  select[data-dk-picker] option::checkmark { content: none; }
+  select[data-dk-picker] option::after {
+    content: '';
+    flex: none;
+    inline-size: 6px;
+    block-size: 6px;
+    margin-inline-start: auto;
+    border-radius: 50%;
+  }
+  select[data-dk-picker] option:checked::after { background: currentColor; }
 }
 
 .dk-segmented { min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -518,11 +528,13 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, transparent 22%, var(--dk-shimmer, #fff9) 50%, transparent 78%);
-  animation: dk-shimmer 1.8s ease-in-out infinite;
+  --dk-shimmer-shoulder: color-mix(in srgb, var(--dk-shimmer) 54%, transparent);
+  --dk-shimmer-edge: color-mix(in srgb, var(--dk-shimmer) 12%, transparent);
+  background: linear-gradient(100deg, transparent 4%, var(--dk-shimmer-edge) 22%,
+    var(--dk-shimmer-shoulder) 36%, var(--dk-shimmer) 50%, var(--dk-shimmer-shoulder) 64%,
+    var(--dk-shimmer-edge) 78%, transparent 96%);
+  animation: dk-shimmer 2.1s linear infinite;
 }
-:where(.dark, [data-dk-mode="dark"]) { --dk-shimmer: #ffffff26; }
-:where(.light, [data-dk-mode="light"]) { --dk-shimmer: #fff9; }
 
 .dk-loading { position: relative; }
 .dk-loading > div {
@@ -728,8 +740,10 @@
 
 @keyframes dk-in { from { opacity: .6; transform: translateY(4px); } }
 @keyframes dk-shimmer {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(100%); }
+  from { transform: translateX(-100%); opacity: 0; }
+  4%, 96% { opacity: 0; }
+  16%, 84% { opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
 }
 
 @media (max-width: 650px) {
@@ -776,7 +790,7 @@
   .dk-button[data-variant="primary"], .dk-segments input:checked + span { forced-color-adjust: none; }
   .dk-segments[data-positioned]::before { forced-color-adjust: none; }
   .dk-scroll-thumb::before { forced-color-adjust: none; }
-  .dk-field input:focus { outline: 2px solid Highlight; box-shadow: none; }
+  .dk-field :is(input:focus, select:open) { outline: 2px solid Highlight; box-shadow: none; }
   select[data-dk-picker] option:checked { background: Highlight; color: HighlightText; forced-color-adjust: none; }
   .dk-segments input:checked:focus-visible + span { outline-color: HighlightText; }
   .dk-segments, .dk-badge, .dk-notice { border: 1px solid CanvasText; }
