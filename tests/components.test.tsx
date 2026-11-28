@@ -105,6 +105,31 @@ it('原生选择框按标签可访问，并通知使用方选择结果', async (
   expect(screen.getByRole('option', { name: '表单', selected: true })).toBeTruthy()
 })
 
+it('单选菜单保留表单提交和重置，多选框仍使用原生列表', async () => {
+  const user = userEvent.setup()
+  render(<form aria-label="分组">
+    <SelectField label="默认" name="default" defaultValue="a">
+      <optgroup label="可用"><option value="a">一</option><option value="b">二</option></optgroup>
+    </SelectField>
+    <SelectField label="收藏" name="favorites" multiple defaultValue={['a']}>
+      <option value="a">一</option><option value="b">二</option>
+    </SelectField>
+    <button type="reset">重置</button>
+  </form>)
+  const form = screen.getByRole<HTMLFormElement>('form', { name: '分组' })
+  const single = screen.getByRole('combobox', { name: '默认' })
+  const multiple = screen.getByRole('listbox', { name: '收藏' })
+  expect(single.hasAttribute('data-dk-picker')).toBe(true)
+  expect(multiple.hasAttribute('data-dk-picker')).toBe(false)
+  await user.selectOptions(single, 'b')
+  await user.selectOptions(multiple, 'b')
+  expect(new FormData(form).get('default')).toBe('b')
+  expect(new FormData(form).getAll('favorites')).toEqual(['a', 'b'])
+  await user.click(screen.getByRole('button', { name: '重置' }))
+  expect(new FormData(form).get('default')).toBe('a')
+  expect(new FormData(form).getAll('favorites')).toEqual(['a'])
+})
+
 it('分段选择用方向键跳过禁用项，两个同页分组保持独立', async () => {
   const user = userEvent.setup()
   const options = [

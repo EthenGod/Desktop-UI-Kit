@@ -55,7 +55,7 @@ export function Preferences() {
 | 设置行 | 最小高度 40px，上下内距 8px | 最小高度 68px，上下内距 16px |
 | 窗口标题 | 24px | 20px |
 
-两套外观共享 14px 正文、12px 辅文和 36×22px 开关，均可使用居中对话框或贴边抽屉。控件反馈、进入和退出的动效时长分别为 150ms、250ms 和 200ms。[灰蓝浅色预览（1100px）](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/output/playwright/gray-blue-light.png) · [岩灰靛蓝深色预览（320px）](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/output/playwright/slate-indigo-dark-narrow.png)
+两套外观共享 14px 正文、12px 辅文和 36×22px 开关，均可使用居中对话框或贴边抽屉。控件反馈、进入和退出的动效时长分别为 150ms、250ms 和 200ms，跟随系统的减少动态效果设置。[灰蓝浅色预览（1100px）](output/playwright/gray-blue-light.png) · [岩灰靛蓝深色下拉菜单（320px）](output/playwright/slate-indigo-dark-narrow.png)
 
 ## 组件速查
 
@@ -77,8 +77,8 @@ npm test
 npm run build
 ```
 
-`dist/` 包含 ESM、TypeScript 声明和样式表，`preview-dist/` 是可用静态服务器打开的预览。
+`dist/` 包含 ESM、TypeScript 声明和样式表。直接用 Edge 或 Chrome 打开 `preview-dist/Desktop-UI-Kit-Preview.html` 即可离线试用，也可将 `preview-dist/` 部署到静态服务器。
 
 ## 技术与许可
 
-配色使用 Radix Colors。选择框和滚动区使用浏览器原生控件，按钮、开关、工具提示和模态浮层由 Base UI 提供交互行为。项目采用 GPL-3.0-only。[项目许可](LICENSE) · [第三方许可](THIRD-PARTY.md)
+配色使用 Radix Colors。选择框保留原生表单行为，支持 `appearance: base-select` 的浏览器会按主题绘制菜单。滚动区使用原生视口，Base UI 提供可拖动的滚动条，以及按钮、开关、工具提示和模态浮层的交互行为。项目采用 GPL-3.0-only。[项目许可](LICENSE) · [第三方许可](THIRD-PARTY.md)

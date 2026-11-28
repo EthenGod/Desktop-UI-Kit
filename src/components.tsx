@@ -1,8 +1,9 @@
 import { Button as BaseButton } from '@base-ui/react/button'
 import { Switch as BaseSwitch } from '@base-ui/react/switch'
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
+import { ScrollArea as BaseScrollArea } from '@base-ui/react/scroll-area'
 import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip'
-import { cloneElement, isValidElement, useId, useState, type AriaAttributes, type ComponentProps, type ReactNode } from 'react'
+import { cloneElement, isValidElement, useId, useLayoutEffect, useRef, useState, type AriaAttributes, type ComponentProps, type ReactNode } from 'react'
 import { useThemeContainer } from './theme.js'
 
 const cx = (name: string, className?: string) => className ? name + ' ' + className : name
@@ -48,7 +49,13 @@ export function TextField({ label, error, description, id, className, 'aria-desc
 
 export function SelectField({ label, id, children, ...props }: ComponentProps<'select'> & { label: string }) {
   const generated = useId()
-  return <div className="dk-field"><label htmlFor={id ?? generated}>{label}</label><select {...props} id={id ?? generated}>{children}</select></div>
+  const isPicker = !props.multiple && (props.size ?? 0) <= 1
+  return <div className="dk-field">
+    <label htmlFor={id ?? generated}>{label}</label>
+    <select {...props} id={id ?? generated} data-dk-picker={isPicker || undefined}>
+      {children}
+    </select>
+  </div>
 }
 
 export function SegmentedControl<Value extends string>({ label, name, value, options, onChange }: {
@@ -59,7 +66,30 @@ export function SegmentedControl<Value extends string>({ label, name, value, opt
   onChange: (value: Value) => void
 }) {
   const id = useId()
-  return <fieldset className="dk-segmented"><legend>{label}</legend><div className="dk-segments">
+  const track = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const rail = track.current!
+    const selected = rail.querySelector<HTMLInputElement>('input:checked')?.parentElement
+    function measure() {
+      if (!selected?.offsetWidth) {
+        rail.removeAttribute('data-positioned')
+        return
+      }
+      rail.style.setProperty('--dk-segment-x', selected.offsetLeft + 'px')
+      rail.style.setProperty('--dk-segment-y', selected.offsetTop + 'px')
+      rail.style.setProperty('--dk-segment-w', selected.offsetWidth + 'px')
+      rail.style.setProperty('--dk-segment-h', selected.offsetHeight + 'px')
+      rail.setAttribute('data-positioned', '')
+    }
+    measure()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(measure)
+    observer.observe(rail)
+    for (const item of rail.children) observer.observe(item)
+    return () => observer.disconnect()
+  }, [value, options])
+
+  return <fieldset className="dk-segmented"><legend>{label}</legend><div ref={track} className="dk-segments">
     {options.map(option => <label key={option.value}><input type="radio" name={name ?? id} value={option.value}
       checked={value === option.value} disabled={option.disabled} onChange={() => onChange(option.value)} /><span>{option.label}</span></label>)}
   </div></fieldset>
@@ -82,8 +112,19 @@ export function Skeleton({ label = '加载中', rows = 3 }: { label?: string; ro
     <div aria-hidden="true">{Array.from({ length: rows }, (_, index) => <span key={index} />)}</div></div>
 }
 
-export function ScrollArea({ label, children }: { label: string; children: ReactNode }) {
-  return <div className="dk-scroll" role="region" aria-label={label} tabIndex={0}>{children}</div>
+export function ScrollArea({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
+  return <BaseScrollArea.Root className={cx('dk-scroll-frame', className)}>
+    <BaseScrollArea.Viewport className="dk-scroll" role="region" aria-label={label}>
+      <BaseScrollArea.Content className="dk-scroll-content" style={{ minWidth: 0 }}>{children}</BaseScrollArea.Content>
+    </BaseScrollArea.Viewport>
+    <BaseScrollArea.Scrollbar className="dk-scrollbar">
+      <BaseScrollArea.Thumb className="dk-scroll-thumb" />
+    </BaseScrollArea.Scrollbar>
+    <BaseScrollArea.Scrollbar orientation="horizontal" className="dk-scrollbar">
+      <BaseScrollArea.Thumb className="dk-scroll-thumb" />
+    </BaseScrollArea.Scrollbar>
+    <BaseScrollArea.Corner />
+  </BaseScrollArea.Root>
 }
 
 export function Tooltip({ label, children }: { label: string; children: ComponentProps<typeof BaseTooltip.Trigger>['render'] }) {
@@ -127,9 +168,11 @@ export function Dialog({ trigger, title, description, children, actions, closeLa
       <BaseDialog.Portal container={container}>
         <BaseDialog.Backdrop className="dk-backdrop" />
         <BaseDialog.Popup className="dk-dialog" data-variant={variant}>
-          <BaseDialog.Title>{title}</BaseDialog.Title>
-          {description && <BaseDialog.Description>{description}</BaseDialog.Description>}
-          {children}
+          <header className="dk-dialog-header">
+            <BaseDialog.Title>{title}</BaseDialog.Title>
+            {description && <BaseDialog.Description>{description}</BaseDialog.Description>}
+          </header>
+          {children != null && <ScrollArea className="dk-dialog-body" label={title + '内容'}>{children}</ScrollArea>}
           <div className="dk-dialog-actions">
             <BaseDialog.Close render={<Button />}>{closeLabel}</BaseDialog.Close>
             {actions}
