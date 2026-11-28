@@ -65,7 +65,8 @@ export function Preferences() {
 | `Button`、`Switch` | 按钮可选 `primary`、`outline`、`ghost`。等待异步结果时传 `pending` 防止重复操作。开关用 `label` 命名。 |
 | `TextField`、`SelectField` | 均接受原生输入或选择控件的属性。文本框的 `description` 与 `error` 会关联到输入项。 |
 | `SegmentedControl` | 传入 `options`、`value`、`onChange`，用方向键切换。 |
-| `Badge`、`Notice`、`Skeleton` | 标记短状态、通报操作结果、占位等待加载。提示可通过 `actions` 放置操作。 |
+| `Badge`、`Notice` | 标记短状态、通报操作结果。提示可通过 `actions` 放置操作。 |
+| `Skeleton` | 用 `<Skeleton loading={loading} rows={4}>{content}</Skeleton>` 在骨架与内容间淡入淡出。加载时隐藏内容并暂停交互。也可单独使用 `<Skeleton />`。 |
 | `Dialog`、`Tooltip` | `Dialog` 的 `trigger` 是按钮内容，`variant="sheet"` 打开抽屉。需要在保存后关闭时传 `open` 和 `onOpenChange`。工具提示包住可聚焦控件。 |
 | `ScrollArea` | 用 `label` 命名滚动区。灰蓝的内嵌滚动条在滚动、操作滑块或键盘聚焦时出现。需要在内容溢出期间持续显示时传 `persistent`，岩灰靛蓝默认即为此行为。 |
 

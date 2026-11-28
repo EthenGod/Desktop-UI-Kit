@@ -1,9 +1,3 @@
-.catalog-appearance { --dk-segment-radius: 11px; }
-
-@media (prefers-contrast: no-preference) and (forced-colors: none) {
-  .catalog-appearance { --dk-segment-border: transparent; }
-}
-
 .catalog-window { background: var(--dk-bg); }
 
 .catalog-window > .dk-scroll {

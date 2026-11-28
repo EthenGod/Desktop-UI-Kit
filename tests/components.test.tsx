@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, expect, it, vi } from 'vitest'
-import { Button, Dialog, ScrollArea, SegmentedControl, SelectField, Switch, TextField, Tooltip } from '../src'
+import { Button, Dialog, ScrollArea, SegmentedControl, SelectField, Skeleton, Switch, TextField, Tooltip } from '../src'
 
 afterEach(cleanup)
 
@@ -232,4 +232,22 @@ it('键盘聚焦可查看工具提示，Esc 收起提示且保留触发器焦点
   await waitFor(() => expect(screen.queryByRole('tooltip')).toBeNull())
   expect(document.activeElement).toBe(trigger)
   expect(screen.getByRole('button', { name: '默认分组说明', description: text => text.includes(hint) })).toBe(trigger)
+})
+
+it('骨架切换时保留内容状态，并立即隐藏非活动层的交互和读屏语义', () => {
+  const view = (loading: boolean) => <Skeleton loading={loading} label="正在读取">
+    <input aria-label="草稿" defaultValue="原文" />
+  </Skeleton>
+  const { rerender } = render(view(false))
+  const field = screen.getByRole<HTMLInputElement>('textbox', { name: '草稿' })
+  field.value = '编辑中'
+  rerender(view(true))
+  expect(screen.queryByRole('textbox')).toBeNull()
+  expect(field.parentElement!.hasAttribute('inert')).toBe(true)
+  expect(screen.getByRole('status').textContent).toBe('正在读取')
+  rerender(view(false))
+  expect(screen.queryByRole('status')).toBeNull()
+  expect(screen.getByRole('textbox')).toBe(field)
+  expect(field.value).toBe('编辑中')
+  expect(field.parentElement!.hasAttribute('inert')).toBe(false)
 })

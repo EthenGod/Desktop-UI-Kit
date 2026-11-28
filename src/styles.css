@@ -59,8 +59,8 @@
   --dk-idle-scroll-opacity: 0;
   --dk-input-ring-width: 1px;
   --dk-input-outline-width: 0px;
-  --dk-segment-border: var(--dk-control-border);
-  --dk-segment-radius: var(--dk-radius);
+  --dk-segment-border: transparent;
+  --dk-segment-radius: 11px;
 
   --dk-font: 'Segoe UI', 'Microsoft YaHei UI', system-ui, sans-serif;
   --dk-caption: 12px;
@@ -135,8 +135,6 @@
   --dk-idle-scroll-opacity: 1;
   --dk-input-ring-width: 0px;
   --dk-input-outline-width: 2px;
-  --dk-segment-border: transparent;
-  --dk-segment-radius: 11px;
 
   --dk-title: 20px;
   --dk-row-height: 68px;
@@ -181,7 +179,7 @@
   overflow-wrap: anywhere;
   cursor: pointer;
   transition: background-color var(--dk-fast) ease-out, border-color var(--dk-fast) ease-out,
-    color var(--dk-fast) ease-out, transform var(--dk-fast) ease-out;
+    color var(--dk-fast) ease-out, opacity var(--dk-fast) ease-out, transform var(--dk-fast) ease-out;
 }
 .dk-button[data-variant="primary"] {
   background: var(--dk-solid);
@@ -219,6 +217,11 @@
   color: var(--dk-solid-ink);
 }
 .dk-button:is(:disabled, [aria-disabled="true"]), .dk-switch[data-disabled] { opacity: .45; cursor: default; }
+.dk-button:where([data-variant="primary"]:not([aria-busy="true"])):is(:disabled, [aria-disabled="true"]) {
+  background: var(--dk-hover);
+  color: var(--dk-muted);
+  opacity: .8;
+}
 :is(.dk-button, .dk-switch)[aria-busy="true"] { opacity: 1; cursor: progress; }
 
 .dk-section { min-width: 0; }
@@ -503,15 +506,39 @@
 .dk-skeleton > div {
   display: grid;
   gap: 10px;
-  animation: dk-pulse 2.8s ease-in-out infinite;
 }
 .dk-skeleton > div > span {
+  position: relative;
   height: 14px;
-  border-radius: 4px;
   background: var(--dk-hover);
-  transition: background-color var(--dk-fast) ease-out;
+  clip-path: inset(0 0 0 0 round 4px);
 }
-.dk-skeleton > div > span:nth-child(2n) { width: 72%; }
+.dk-skeleton > div > span:nth-child(2n) { clip-path: inset(0 28% 0 0 round 4px); }
+.dk-skeleton > div > span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 22%, var(--dk-shimmer, #fff9) 50%, transparent 78%);
+  animation: dk-shimmer 1.8s ease-in-out infinite;
+}
+:where(.dark, [data-dk-mode="dark"]) { --dk-shimmer: #ffffff26; }
+:where(.light, [data-dk-mode="light"]) { --dk-shimmer: #fff9; }
+
+.dk-loading { position: relative; }
+.dk-loading > div {
+  display: flow-root;
+  min-inline-size: 0;
+  transition: opacity var(--dk-exit) ease-in-out, visibility 0s;
+}
+.dk-loading > [aria-hidden="true"] {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, var(--dk-exit);
+}
+.dk-loading > [aria-hidden="true"] .dk-skeleton > div > span::after { animation-play-state: paused; }
 .dk-scroll-frame {
   position: relative;
   display: flex;
@@ -700,9 +727,9 @@
 .dk-section, .dk-row, .dk-muted, .dk-field { transition: color var(--dk-fast) ease-out; }
 
 @keyframes dk-in { from { opacity: .6; transform: translateY(4px); } }
-@keyframes dk-pulse {
-  0%, 100% { opacity: .68; }
-  50% { opacity: 1; }
+@keyframes dk-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
 }
 
 @media (max-width: 650px) {
@@ -717,7 +744,8 @@
 @media (prefers-reduced-motion: reduce) {
   :where(:root, [data-dk-theme]) { --dk-fast: 0ms; --dk-slide: 0ms; --dk-enter: 0ms; --dk-exit: 0ms; }
   :is(.dk-button, .dk-switch, .dk-thumb, .dk-segments span, .dk-dialog, .dk-backdrop, .dk-tooltip) { transition: none !important; }
-  :is(.dk-notice, .dk-skeleton > div) { animation: none !important; }
+  .dk-notice { animation: none !important; }
+  .dk-skeleton > div > span::after { content: none; animation: none; }
   .dk-button:active { transform: none !important; }
   .dk-switch:active:not([data-disabled]) .dk-thumb { --dk-thumb-scale: 1; }
 }
@@ -765,5 +793,6 @@
   .dk-switch[data-disabled] .dk-thumb { background: GrayText; }
   .dk-backdrop { background: Canvas; opacity: .8; }
   .dk-dialog, .dk-tooltip { background: Canvas; color: CanvasText; box-shadow: none; }
+  .dk-skeleton > div > span::after { content: none; }
   .dk-skeleton > div > span { background: GrayText; forced-color-adjust: none; }
 }

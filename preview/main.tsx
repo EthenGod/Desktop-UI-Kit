@@ -112,7 +112,7 @@ function GroupList({ selected, showDetails }: { selected: string; showDetails: b
     }>
       <div className="catalog-list-body">
         <ScrollArea label={loading ? '加载预览' : '组件分组列表'}>
-          {loading ? <Skeleton label="正在加载分组" rows={4} /> : (
+          <Skeleton label="正在加载分组" rows={4} loading={loading}>
             <ul className="catalog-entry-list">
               {groups.map(group => (
                 <li key={group.id}>
@@ -123,7 +123,7 @@ function GroupList({ selected, showDetails }: { selected: string; showDetails: b
                 </li>
               ))}
             </ul>
-          )}
+          </Skeleton>
         </ScrollArea>
       </div>
     </Panel>
@@ -148,7 +148,7 @@ function Preview() {
                 <p>预览设置项、表单与浮层。更改仅在本页生效。</p>
               </div>
               <div className="catalog-controls">
-                <SegmentedControl label="组件外观" className="catalog-appearance" value={theme} options={themes}
+                <SegmentedControl label="组件外观" value={theme} options={themes}
                   onChange={setTheme} />
                 <SegmentedControl label="显示模式" value={mode} options={modes}
                   onChange={setMode} />

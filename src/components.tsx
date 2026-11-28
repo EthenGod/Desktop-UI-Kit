@@ -111,9 +111,17 @@ export function Notice({ tone = 'info', children, actions }: {
   </div>
 }
 
-export function Skeleton({ label = '加载中', rows = 3 }: { label?: string; rows?: number }) {
-  return <div className="dk-skeleton" role="status"><span className="dk-sr-only">{label}</span>
+export function Skeleton({ label = '加载中', rows = 3, loading, children }: {
+  label?: string; rows?: number; loading?: boolean; children?: ReactNode
+}) {
+  const placeholder = <div className="dk-skeleton" role="status"><span className="dk-sr-only">{label}</span>
     <div aria-hidden="true">{Array.from({ length: rows }, (_, index) => <span key={index} />)}</div></div>
+
+  if (loading === undefined) return placeholder
+  return <div className="dk-loading">
+    <div aria-hidden={!loading} inert={!loading}>{placeholder}</div>
+    <div aria-hidden={loading} inert={loading}>{children}</div>
+  </div>
 }
 
 function Scrollbar({ orientation, persistent, viewport }: {
