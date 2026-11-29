@@ -1,8 +1,0 @@
-node_modules/
-dist/
-preview-dist/
-artifacts/
-*.tgz
-*.log
-.consumer-check/
-test-results/
