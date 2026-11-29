@@ -16,10 +16,11 @@ export function TextField({ label, error, description, id, className, 'aria-desc
 export function SelectField({ label, id, children, ...props }: ComponentProps<'select'> & { label: string }) {
   const generated = useId()
   const isPicker = !props.multiple && (props.size ?? 0) <= 1
+  const select = <select {...props} id={id ?? generated} data-dk-picker={isPicker || undefined}>
+    {children}
+  </select>
   return <div className="dk-field">
     <label htmlFor={id ?? generated}>{label}</label>
-    <select {...props} id={id ?? generated} data-dk-picker={isPicker || undefined}>
-      {children}
-    </select>
+    {isPicker ? <div className="dk-picker-anchor">{select}</div> : select}
   </div>
 }

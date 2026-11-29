@@ -67,7 +67,7 @@
   --dk-font: 'Segoe UI', 'Microsoft YaHei UI', system-ui, sans-serif;
   --dk-caption: 12px;
   --dk-body: 14px;
-  --dk-title: 20px;
+  --dk-title: 24px;
   --dk-radius: 8px;
   --dk-panel-radius: 12px;
   --dk-overlay-radius: 16px;
@@ -139,7 +139,6 @@
   --dk-input-ring-width: 0px;
   --dk-input-outline-width: 2px;
 
-  --dk-title: 20px;
   --dk-row-height: 68px;
   --dk-row-padding: 16px;
   --dk-row-inset: 20px;

@@ -407,7 +407,8 @@ export function mountGlass(root) {
     motionTime = 0,
     suppressClick = false
   const bound = (v, a, b) => Math.max(a, Math.min(b, v))
-  function motionParts(target) {
+  const customPicker = CSS?.supports('selector(::picker(select))')
+  function motionParts(target, point) {
     if (
       !owns(target) ||
       target.closest('[inert],:disabled,[aria-disabled=true]')
@@ -415,7 +416,17 @@ export function mountGlass(root) {
       return []
     const control = target.closest(controlSelector),
       panel = target.closest(panelSelector)
-    if (control?.matches('select[data-dk-picker]')) return [control]
+    if (control?.matches('select[data-dk-picker]')) {
+      const anchor = control.parentElement
+      if (target.closest('option, optgroup')) return [anchor]
+      // Browsers retarget presses on the native popup's padding to the select.
+      if (customPicker && point && control.matches(':open')) {
+        const box = control.getBoundingClientRect()
+        if (point.x < box.left || point.x > box.right ||
+          point.y < box.top || point.y > box.bottom) return [anchor]
+      }
+      return [control]
+    }
     return [...new Set([panel, control].filter(owns))]
   }
   function getMotion(el) {
@@ -429,7 +440,7 @@ export function mountGlass(root) {
     const state = {
       el,
       panel,
-      picker: el.matches('select[data-dk-picker]'),
+      picker: el.matches('.dk-picker-anchor'),
       pose: [...rest],
       velocity: [0, 0, 0, 0],
       target: [...rest],
@@ -607,7 +618,7 @@ export function mountGlass(root) {
     }
   }
   function beginMotion(target, id, type, x, y) {
-    const parts = motionParts(target)
+    const parts = motionParts(target, type === 'keyboard' ? null : { x, y })
     if (!parts.length || reduced.matches) return
     if (gesture) endMotion(null, true)
     const editing = !!target.closest('input,textarea,[contenteditable=true]')
@@ -741,7 +752,7 @@ export function mountGlass(root) {
       return
     const target = event.target.closest(controlSelector)
     if (!owns(target)) return
-    beginMotion(target, 'keyboard', 'keyboard', 0, 0)
+    beginMotion(event.target, 'keyboard', 'keyboard', 0, 0)
     if (gesture) pointer?.press(target)
   })
   on(window, 'keyup', (event) => {

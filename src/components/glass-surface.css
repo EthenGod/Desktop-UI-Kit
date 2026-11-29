@@ -96,7 +96,12 @@
   .dk-dialog[data-variant='sheet']:is([data-starting-style], [data-ending-style]) {
     transform: translate3d(calc(100% + var(--dk-sheet-gap)), 0, 0);
   }
+  .dk-picker-anchor {
+    anchor-name: --dk-field-anchor;
+    anchor-scope: --dk-field-anchor;
+  }
   select[data-dk-picker]::picker(select) {
+    position-anchor: --dk-field-anchor;
     translate: var(--dk-picker-translate, none);
     scale: var(--dk-picker-scale, none);
   }

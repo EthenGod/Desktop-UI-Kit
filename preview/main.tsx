@@ -10,8 +10,8 @@ import './preview.css'
 import { TypeSample } from './type-sample'
 
 const themes = [
-  { value: 'gray-blue', label: '默认（新）', titleSize: 20, rowHeight: 40, radii: '8 / 12' },
-  { value: 'slate-indigo', label: '默认', titleSize: 20, rowHeight: 68, radii: '8 / 12' },
+  { value: 'gray-blue', label: '默认（新）', titleSize: 24, rowHeight: 40, radii: '8 / 12' },
+  { value: 'slate-indigo', label: '默认', titleSize: 24, rowHeight: 68, radii: '8 / 12' },
   { value: 'graphite-sky', label: '玻璃', titleSize: 26, rowHeight: 52, radii: '12 / 16' },
 ] as const
 const modes = [
