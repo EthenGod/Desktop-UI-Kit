@@ -468,6 +468,54 @@
           0 2px 5px #00000008,
           0 10px 28px var(--dk-glass-cast);
       }
+      @supports (appearance: base-select) and selector(::picker(select)) {
+        select[data-dk-picker]::picker(select) {
+          background: transparent;
+          border-color: color-mix(in srgb, var(--dk-border) 32%, transparent);
+          box-shadow: inset 0 0 0 1px var(--dk-glass-edge), 0 8px 28px var(--dk-glass-cast);
+        }
+        .dk-picker-glass, .dk-picker-size {
+          display: block;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          pointer-events: none;
+        }
+        .dk-picker-size {
+          position: absolute;
+          inset: 0;
+          width: auto;
+          height: auto;
+          border-radius: var(--dk-panel-radius);
+          --dk-glass-blur: var(--dk-glass-panel-blur);
+          visibility: hidden;
+        }
+        /* Keep the lens at the scrollport edge without reserving an option row. */
+        .dk-picker-glass {
+          position: sticky;
+          top: 0;
+          z-index: -1;
+          height: 0;
+          margin-inline: calc(0px - var(--dk-picker-padding));
+          overflow: visible;
+        }
+        .dk-picker-glass::before {
+          content: '';
+          position: absolute;
+          inset: calc(0px - var(--dk-picker-padding)) 0 auto;
+          height: var(--dk-picker-height, min(20rem, 50dvh));
+          border-radius: var(--dk-panel-radius);
+          background: color-mix(in srgb, var(--dk-surface) var(--dk-glass-panel-tint), transparent);
+          backdrop-filter: var(--dk-glass-optics, blur(var(--dk-glass-panel-blur))) saturate(145%);
+        }
+        select[data-dk-picker] option:enabled:is(:hover, :focus-visible) {
+          background: var(--dk-glass-hover-fill);
+        }
+        select[data-dk-picker] option:checked {
+          background: var(--dk-glass-selected-fill);
+          color: var(--dk-glass-selected-text);
+        }
+      }
       .dk-panel, .dk-disclosure {
         border-color: color-mix(in srgb, var(--dk-border) 55%, transparent);
       }

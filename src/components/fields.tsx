@@ -1,4 +1,5 @@
-import { useId, type ComponentProps } from 'react'
+import { useContext, useId, type ComponentProps } from 'react'
+import { GlassMaterial } from './glass-surface.js'
 import { cx } from './class-name.js'
 
 type InputProps = ComponentProps<'input'> & { label: string; error?: string; description?: string }
@@ -15,8 +16,13 @@ export function TextField({ label, error, description, id, className, 'aria-desc
 
 export function SelectField({ label, id, children, ...props }: ComponentProps<'select'> & { label: string }) {
   const generated = useId()
+  const glass = useContext(GlassMaterial)
   const isPicker = !props.multiple && (props.size ?? 0) <= 1
   const select = <select {...props} id={id ?? generated} data-dk-picker={isPicker || undefined}>
+    {isPicker && glass && <>
+      <hr hidden aria-hidden="true" className="dk-picker-glass" />
+      <hr hidden aria-hidden="true" className="dk-picker-size" />
+    </>}
     {children}
   </select>
   return <div className="dk-field">

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, expect, it, vi } from 'vitest'
-import { SelectField, TextField } from '../src'
+import { SelectField, TextField, Theme } from '../src'
 
 afterEach(cleanup)
 
@@ -43,9 +43,9 @@ it('原生选择框按标签可访问，并通知使用方选择结果', async (
   expect(screen.getByRole('option', { name: '表单', selected: true })).toBeTruthy()
 })
 
-it('单选菜单保留表单提交和重置，多选框仍使用原生列表', async () => {
+it.each(['gray-blue', 'graphite-sky'] as const)('%s 的单选菜单保留表单提交和重置，多选框仍使用原生列表', async theme => {
   const user = userEvent.setup()
-  render(<form aria-label="分组">
+  render(<Theme theme={theme}><form aria-label="分组">
     <SelectField label="默认" name="default" defaultValue="a">
       <optgroup label="可用"><option value="a">一</option><option value="b">二</option></optgroup>
     </SelectField>
@@ -53,10 +53,11 @@ it('单选菜单保留表单提交和重置，多选框仍使用原生列表', a
       <option value="a">一</option><option value="b">二</option>
     </SelectField>
     <button type="reset">重置</button>
-  </form>)
+  </form></Theme>)
   const form = screen.getByRole<HTMLFormElement>('form', { name: '分组' })
   const single = screen.getByRole('combobox', { name: '默认' })
   const multiple = screen.getByRole('listbox', { name: '收藏' })
+  expect(screen.getAllByRole('option')).toHaveLength(4)
   expect(single.hasAttribute('data-dk-picker')).toBe(true)
   expect(multiple.hasAttribute('data-dk-picker')).toBe(false)
   await user.selectOptions(single, 'b')

@@ -31,6 +31,7 @@
 @supports (appearance: base-select) and selector(::picker(select)) {
   select[data-dk-picker], select[data-dk-picker]::picker(select) { appearance: base-select; }
   select[data-dk-picker] {
+    --dk-picker-padding: 4px;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
@@ -55,7 +56,7 @@
     max-inline-size: calc(100vi - 16px);
     max-block-size: min(20rem, 50dvh);
     margin-block: 4px;
-    padding: 4px;
+    padding: var(--dk-picker-padding);
     overflow: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;

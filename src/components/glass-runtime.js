@@ -99,13 +99,17 @@ export function mountGlass(root) {
         el.offsetHeight < 2
       )
         return
+      const style = getComputedStyle(el)
       const liveW = el.offsetWidth,
         liveH = el.offsetHeight,
         header = el.matches('.dk-glass-surface'),
         sliced = header
+      if (rec.surface !== el) {
+        rec.surface.style.setProperty('--dk-picker-height', liveH + 'px')
+      }
       const r = Math.round(
         Math.min(
-          parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0,
+          parseFloat(style.borderTopLeftRadius) || 0,
           liveW / 2,
           liveH / 2,
         ),
@@ -120,7 +124,7 @@ export function mountGlass(root) {
       const w = sliced ? 2 * cap + 2 : liveW,
         h = sliced ? 2 * cap + 2 : liveH
       const blur =
-        parseFloat(getComputedStyle(el).getPropertyValue('--dk-glass-blur')) ||
+        parseFloat(style.getPropertyValue('--dk-glass-blur')) ||
         6
       const key = [w, h, r, blur].join(':')
       if (rec.key === key) {
@@ -201,7 +205,7 @@ export function mountGlass(root) {
         defs.append(filter)
         rec.filter = filter
         rec.images = [...filter.querySelectorAll('feImage')]
-        el.style.setProperty('--dk-glass-optics', 'url(#' + filter.id + ')')
+        rec.surface.style.setProperty('--dk-glass-optics', 'url(#' + filter.id + ')')
       }
       sizeOptics(rec, liveW, liveH)
       rec.filter.dataset.bezel = band.toFixed(2)
@@ -331,6 +335,10 @@ export function mountGlass(root) {
       const rec = records.get(el)
       if (!rec) return
       clearTimeout(rec.timer)
+      if (rec.surface !== el) {
+        updateOptics(el)
+        return
+      }
       if (rec.sliced && rec.filter) {
         sizeOptics(rec, el.offsetWidth, el.offsetHeight)
         return
@@ -355,21 +363,27 @@ export function mountGlass(root) {
     )
     function register(el) {
       if (!owns(el) || records.has(el)) return
-      records.set(el, { key: '', filter: null, timer: 0 })
+      // The native popup is not observable. Its absolute sizing element tracks the
+      // scrollport, while its sticky sibling paints the lens behind the options.
+      const surface = el.matches('.dk-picker-size') ? el.previousElementSibling : el
+      if (!surface) return
+      records.set(el, { key: '', filter: null, timer: 0, surface })
       observer.observe(el)
     }
-    root.querySelectorAll(glassSelector).forEach(register)
+    const opticsSelector = glassSelector + ',.dk-picker-size'
+    root.querySelectorAll(opticsSelector).forEach(register)
     optics = { pressure }
     watch(root, { childList: true, subtree: true }, (changes) => {
       for (const change of changes)
         for (const node of change.addedNodes) {
           if (!(node instanceof HTMLElement)) continue
-          if (node.matches(glassSelector)) register(node)
-          node.querySelectorAll(glassSelector).forEach(register)
+          if (node.matches(opticsSelector)) register(node)
+          node.querySelectorAll(opticsSelector).forEach(register)
         }
       for (const [el, rec] of records)
         if (!owns(el) || !root.contains(el)) {
-          el.style.removeProperty('--dk-glass-optics')
+          rec.surface.style.removeProperty('--dk-glass-optics')
+          if (rec.surface !== el) rec.surface.style.removeProperty('--dk-picker-height')
           clearTimeout(rec.timer)
           observer.unobserve(el)
           rec.filter?.remove()
@@ -382,7 +396,8 @@ export function mountGlass(root) {
       cancelAnimationFrame(pressureFrame)
       for (const [el, rec] of records) {
         clearTimeout(rec.timer)
-        el.style.removeProperty('--dk-glass-optics')
+        rec.surface.style.removeProperty('--dk-glass-optics')
+        if (rec.surface !== el) rec.surface.style.removeProperty('--dk-picker-height')
       }
       records.clear()
       pressureTransitions.clear()
