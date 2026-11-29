@@ -103,13 +103,4 @@
   select[data-dk-picker] option:focus-visible { outline: 2px solid var(--dk-focus); outline-offset: -2px; }
   select[data-dk-picker] option:disabled { color: var(--dk-muted); cursor: default; }
   select[data-dk-picker] option::checkmark { content: none; }
-  select[data-dk-picker] option::after {
-    content: '';
-    flex: none;
-    inline-size: 6px;
-    block-size: 6px;
-    margin-inline-start: auto;
-    border-radius: 50%;
-  }
-  select[data-dk-picker] option:checked::after { background: currentColor; }
 }

@@ -85,6 +85,21 @@
 }
 @scope ([data-dk-theme="graphite-sky"]) to ([data-dk-theme]) {
   :scope { user-select: none; }
+  .dk-dialog[data-variant='sheet'] {
+    --dk-sheet-gap: clamp(8px, 2vmin, 16px);
+    inset: var(--dk-sheet-gap) var(--dk-sheet-gap) var(--dk-sheet-gap) auto;
+    width: min(480px, calc(100% - 2 * var(--dk-sheet-gap)));
+    max-height: calc(100dvh - 2 * var(--dk-sheet-gap));
+    border: 1px solid var(--dk-border);
+    border-radius: var(--dk-overlay-radius);
+  }
+  .dk-dialog[data-variant='sheet']:is([data-starting-style], [data-ending-style]) {
+    transform: translate3d(calc(100% + var(--dk-sheet-gap)), 0, 0);
+  }
+  select[data-dk-picker]::picker(select) {
+    translate: var(--dk-picker-translate, none);
+    scale: var(--dk-picker-scale, none);
+  }
   :is(input, textarea, [contenteditable=''], [contenteditable='true' i], [contenteditable='plaintext-only' i]) {
     user-select: text;
   }

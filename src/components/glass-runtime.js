@@ -415,6 +415,7 @@ export function mountGlass(root) {
       return []
     const control = target.closest(controlSelector),
       panel = target.closest(panelSelector)
+    if (control?.matches('select[data-dk-picker]')) return [control]
     return [...new Set([panel, control].filter(owns))]
   }
   function getMotion(el) {
@@ -428,6 +429,7 @@ export function mountGlass(root) {
     const state = {
       el,
       panel,
+      picker: el.matches('select[data-dk-picker]'),
       pose: [...rest],
       velocity: [0, 0, 0, 0],
       target: [...rest],
@@ -454,13 +456,19 @@ export function mountGlass(root) {
   }
   function dropMotion(state) {
     const { el, mirror } = state
-    for (const node of [el, mirrors.get(mirror) === state ? mirror : null])
-      if (node) {
-        for (const key of ['translate', 'scale', 'border-radius'])
-          node.style.removeProperty(key)
+    if (state.picker) {
+      el.style.removeProperty('--dk-picker-translate')
+      el.style.removeProperty('--dk-picker-scale')
+    } else {
+      for (const node of [el, mirrors.get(mirror) === state ? mirror : null]) {
+        if (node) {
+          for (const key of ['translate', 'scale', 'border-radius'])
+            node.style.removeProperty(key)
+        }
       }
-    // Restore caller-supplied inline geometry after the spring settles or the theme unmounts.
-    for (const [key, value, priority] of state.inlinePose) el.style.setProperty(key, value, priority)
+      // Restore caller-supplied inline geometry after the spring settles or the theme unmounts.
+      for (const [key, value, priority] of state.inlinePose) el.style.setProperty(key, value, priority)
+    }
     if (mirror && mirrors.get(mirror) === state) mirrors.delete(mirror)
     for (const key of [
       'data-dk-glass-motion',
@@ -474,6 +482,12 @@ export function mountGlass(root) {
   function paintMotion(state) {
     const { el, pose, radius } = state,
       bend = bound((pose[0] - pose[1]) * 0.06, -0.35, 0.35)
+    if (state.picker) {
+      // The native menu is in the top layer. Move its box independently of its anchor.
+      el.style.setProperty('--dk-picker-translate', pose[0] + 'px ' + pose[1] + 'px')
+      el.style.setProperty('--dk-picker-scale', pose[2] + ' ' + pose[3])
+      return
+    }
     el.style.translate = pose[0] + 'px ' + pose[1] + 'px'
     el.style.scale = pose[2] + ' ' + pose[3]
     el.style.borderRadius = radius
@@ -883,6 +897,7 @@ export function mountGlass(root) {
   function lightSurface(target) {
     if (!owns(target) || target.closest(':disabled,[aria-disabled=true]'))
       return null
+    if (target.closest('option, optgroup')) return null
     if (target.matches('.dk-slider-input'))
       return target.parentElement.querySelector('.dk-slider-thumb')
     const surface = target.closest(glassSelector)

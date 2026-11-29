@@ -87,7 +87,7 @@
 
 `<SelectField label="分组" name="group" value={group} onChange={e => setGroup(e.target.value)}>{options}</SelectField>`。子项使用原生 `option` 或 `optgroup`。非受控单选用 `defaultValue` 设初值，表单重置会恢复初值。受控值由调用方在 `onReset` 中恢复。
 
-支持主题化菜单的浏览器会显示与文本框聚焦相同的外圈。打开和关闭均保持控件尺寸，箭头在 180 ms 内翻转。选中项右侧显示 6 px 主题色圆点。多选、可见行数大于 1 的列表及未支持主题化菜单的浏览器沿用原生选项界面。
+支持主题化菜单的浏览器会显示与文本框聚焦相同的外圈。打开和关闭均保持控件尺寸，箭头在 180 ms 内翻转。选中项以底色和文字颜色标识。玻璃菜单的拖动回弹只作用于展开的菜单。多选、可见行数大于 1 的列表及未支持主题化菜单的浏览器沿用原生选项界面。
 
 在「默认分组」用鼠标选择，用空格展开、方向键浏览、Enter 确认、Esc 取消。快速开合观察箭头中途反向，禁用项应无法选中。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/fields.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/fields.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/fields.test.tsx)
 
@@ -139,7 +139,7 @@
 
 `<Dialog trigger="打开设置" title="设置" variant="sheet">{form}</Dialog>`。默认 `variant="dialog"` 居中显示，`sheet` 从右侧滑入。`trigger` 是触发按钮的内容。`description`、`actions` 和 `closeLabel` 分别设置说明、附加操作和关闭按钮文字。受控用法传 `open`、`onOpenChange`，非受控初始状态可用 `defaultOpen`。
 
-「玻璃」抽屉的正文和底部操作区共用一层透光背景。普通文案禁选，输入框和可编辑内容支持选择与复制。
+「玻璃」抽屉以四角圆框浮在窗口右侧，四周保留间距。正文和底部操作区共用一层透光背景。普通文案禁选，输入框和可编辑内容支持选择与复制。
 
 弹窗淡入并轻微缩放，抽屉只做平移，进入 250 ms，退出 200 ms。打开时焦点进入浮层，Tab 在其中循环，关闭后回到触发器。在「弹窗与抽屉」分别打开两种外观，进入途中按 Esc，再在矮窗中滚动正文。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/overlays.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/overlays.css) / [交互测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/overlays.test.tsx) / [主题测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/theme.test.tsx)
 
