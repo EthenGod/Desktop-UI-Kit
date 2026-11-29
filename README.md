@@ -6,7 +6,7 @@
 
 ## 本地预览
 
-使用 Node.js 24.15+（24.x）或 26+，以及有此私库读取权限的 Git 账号。
+使用 Node.js 24.15+（24.x）或 26+。仓库为私有时，克隆前请先用有读取权限的 Git 账号登录。
 
 ```sh
 git clone https://github.com/EthenGod/Desktop-UI-Kit.git

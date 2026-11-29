@@ -4,7 +4,7 @@
 
 ## 让 AI 读到两个仓库
 
-把组件库和目标项目都放进 AI 可读取的工作区，并告诉它两个仓库的根目录和试点页面路径。Desktop UI Kit 是私库，使用有读取权限的 Git 账号签出组件库。
+把组件库和目标项目都放进 AI 可读取的工作区，并告诉它两个仓库的根目录和试点页面路径。如果其中一个仓库为私有，请使用有读取权限的 Git 账号签出该仓库。
 
 ```sh
 git clone https://github.com/EthenGod/Desktop-UI-Kit.git
@@ -83,6 +83,6 @@ export function DisplaySettings({ showDetails, onShowDetailsChange }: Props) {
 
 从目标应用的实际页面完成一次修改、校验失败、成功保存和重置，核对提交字段与原页面一致。用 Tab、方向键和 Esc 操作相关控件。切换明暗模式、缩到 320 px，再启用系统的「减少动态效果」检查焦点、布局和动效。
 
-CI 应安装试点验过的同一份 tar 包。在可存放该私库产物的目标仓库中，将它放入 `vendor/`。在目标项目运行 `npm install "./vendor/ethengod-desktop-ui-kit-0.1.0.tgz"`，一起提交 tar 包、`package.json` 和 `package-lock.json`。CI 从干净检出运行 `npm ci` 和项目构建。若使用私有制品库，则按固定的制品标识取回同一文件，放入同一路径后再执行 `npm ci`。
+CI 应安装试点验过的同一份 tar 包。如果目标仓库允许存放制品，将 tar 包放入 `vendor/`。在目标项目运行 `npm install "./vendor/ethengod-desktop-ui-kit-0.1.0.tgz"`，一起提交 tar 包、`package.json` 和 `package-lock.json`。CI 从干净检出运行 `npm ci` 和项目构建。若使用私有制品库，则按固定的制品标识取回同一文件，放入同一路径后再执行 `npm ci`。
 
 在组件库根目录用 `git rev-parse HEAD` 记录来源提交，并记下包文件名。升级时为新包使用新文件名，重新安装、更新锁文件并复验试点页。
