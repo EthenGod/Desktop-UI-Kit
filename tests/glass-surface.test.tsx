@@ -72,6 +72,6 @@ it('控件支持纯 DOM 环境、受控展开、切换主题和外部更新页�
   expect(screen.getByRole('button', { name: '修改' })).toBeTruthy()
   expect(container.querySelector('details[open]')).toBeTruthy()
   rerender(<Sample glass={false} open />)
-  expect(container.querySelectorAll('.dk-selection-pane,details')).toHaveLength(0)
+  expect(container.querySelectorAll('.dk-selection-pane,.dk-details-summary')).toHaveLength(0)
   expect(screen.getByRole('tab', { name: '下', selected: true })).toBeTruthy()
 })

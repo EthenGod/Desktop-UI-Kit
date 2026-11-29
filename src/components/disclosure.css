@@ -36,11 +36,10 @@
   transform: rotate(45deg);
   transition: transform var(--dk-slide) var(--dk-spring);
 }
-.dk-disclosure-toggle[data-panel-open] .dk-disclosure-chevron { transform: rotate(225deg); }
+.dk-disclosure-toggle[aria-expanded="true"] .dk-disclosure-chevron { transform: rotate(225deg); }
 .dk-disclosure-panel {
-  height: var(--collapsible-panel-height);
   overflow: clip;
   transition: height var(--dk-slide) ease-in-out, opacity var(--dk-fast) ease;
 }
-.dk-disclosure-panel:is([data-starting-style], [data-ending-style]) { height: 0; opacity: 0; }
+.dk-disclosure-panel[inert] { opacity: 0; }
 .dk-disclosure-content { padding: 8px 12px 12px; overflow-wrap: anywhere; }

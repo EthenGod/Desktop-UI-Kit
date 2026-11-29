@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, expect, it, vi } from 'vitest'
-import { Disclosure } from '../src'
+import { Disclosure, Theme, type DesktopTheme } from '../src'
 
 afterEach(cleanup)
 
@@ -37,4 +37,24 @@ it('受控开合和禁用由调用方决定', async () => {
   rerender(<Disclosure label="尺寸" open disabled onOpenChange={change}>厘米</Disclosure>)
   await user.click(screen.getByRole('button', { expanded: true }))
   expect(change).toHaveBeenCalledTimes(1)
+})
+
+it.each(['controlled', 'uncontrolled'])('切换外观时保留 %s 折叠区的状态和未保存输入', async mode => {
+  const user = userEvent.setup()
+  const sample = (theme: DesktopTheme) => <Theme theme={theme}>
+    <Disclosure label="属性" open={mode === 'controlled' ? true : undefined}>
+      <input aria-label="草稿" />
+    </Disclosure>
+  </Theme>
+  const { rerender } = render(sample('graphite-sky'))
+  if (mode === 'uncontrolled') await user.click(screen.getByRole('button', { name: '属性' }))
+  const input = screen.getByRole<HTMLInputElement>('textbox', { name: '草稿' })
+  await user.type(input, '未保存')
+  for (const theme of ['slate-indigo', 'gray-blue', 'graphite-sky'] as const) {
+    rerender(sample(theme))
+    expect(screen.getByRole('button', { name: '属性' }).getAttribute('aria-expanded')).toBe('true')
+    expect(screen.getByRole('textbox', { name: '草稿' })).toBe(input)
+    expect(input.value).toBe('未保存')
+    expect(document.activeElement).toBe(input)
+  }
 })

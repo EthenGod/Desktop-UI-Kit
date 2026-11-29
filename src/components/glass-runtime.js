@@ -423,6 +423,11 @@ export function mountGlass(root) {
     suppressClick = false
   const bound = (v, a, b) => Math.max(a, Math.min(b, v))
   const customPicker = CSS?.supports('selector(::picker(select))')
+  function isEditing(target) {
+    if (!(target instanceof Element)) return false
+    return !!target.closest('input, textarea') ||
+      (target instanceof HTMLElement ? target : target.parentElement)?.isContentEditable
+  }
   function motionParts(target, point) {
     if (
       !owns(target) ||
@@ -636,7 +641,7 @@ export function mountGlass(root) {
     const parts = motionParts(target, type === 'keyboard' ? null : { x, y })
     if (!parts.length || reduced.matches) return
     if (gesture) endMotion(null, true)
-    const editing = !!target.closest('input,textarea,[contenteditable=true]')
+    const editing = isEditing(target)
     const records = parts.map(getMotion)
     gesture = {
       id,
@@ -754,7 +759,7 @@ export function mountGlass(root) {
   on(root, 'dragstart', (event) => {
     if (
       motionParts(event.target).length &&
-      !event.target.closest('input,textarea,[contenteditable=true]')
+      !isEditing(event.target)
     )
       event.preventDefault()
   })
@@ -762,7 +767,7 @@ export function mountGlass(root) {
     if (
       event.repeat ||
       !['Enter', ' '].includes(event.key) ||
-      event.target.closest('input,textarea,[contenteditable=true]')
+      isEditing(event.target)
     )
       return
     const target = event.target.closest(controlSelector)
