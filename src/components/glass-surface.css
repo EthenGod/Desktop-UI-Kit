@@ -469,6 +469,10 @@
           0 10px 28px var(--dk-glass-cast);
       }
       @supports (appearance: base-select) and selector(::picker(select)) {
+        /* Fading the popup isolates its lens from the page behind it. */
+        select[data-dk-picker] {
+          --dk-picker-closed-opacity: 1;
+        }
         select[data-dk-picker]::picker(select) {
           background: transparent;
           border-color: color-mix(in srgb, var(--dk-border) 32%, transparent);
@@ -507,6 +511,19 @@
           border-radius: var(--dk-panel-radius);
           background: color-mix(in srgb, var(--dk-surface) var(--dk-glass-panel-tint), transparent);
           backdrop-filter: var(--dk-glass-optics, blur(var(--dk-glass-panel-blur))) saturate(145%);
+        }
+        select[data-dk-picker] > :is(option, optgroup) {
+          transition: background-color var(--dk-fast) ease-out, opacity var(--dk-exit) ease-in;
+        }
+        select[data-dk-picker]:not(:open) > :is(option, optgroup) {
+          opacity: 0;
+        }
+        select[data-dk-picker]:open > :is(option, optgroup) {
+          transition-duration: var(--dk-fast), var(--dk-enter);
+          transition-timing-function: ease-out, ease-out;
+        }
+        @starting-style {
+          select[data-dk-picker]:open > :is(option, optgroup) { opacity: 0; }
         }
         select[data-dk-picker] option:enabled:is(:hover, :focus-visible) {
           background: var(--dk-glass-hover-fill);

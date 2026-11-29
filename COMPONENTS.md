@@ -87,7 +87,7 @@
 
 `<SelectField label="分组" name="group" value={group} onChange={e => setGroup(e.target.value)}>{options}</SelectField>`。子项使用原生 `option` 或 `optgroup`。非受控单选用 `defaultValue` 设初值，表单重置会恢复初值。受控值由调用方在 `onReset` 中恢复。
 
-支持主题化菜单的浏览器会显示与文本框聚焦相同的外圈。打开和关闭均保持控件尺寸，箭头在 180 ms 内翻转。选中项以底色和文字颜色标识。「玻璃」菜单按展开后的尺寸生成折射滤镜，使用与抽屉相同的透光底色。选择框和展开的菜单各自响应拖动，松开后各自回弹。多选、可见行数大于 1 的列表及未支持主题化菜单的浏览器沿用原生选项界面。
+支持主题化菜单的浏览器会显示与文本框聚焦相同的外圈。打开和关闭均保持控件尺寸，箭头在 180 ms 内翻转。选中项以底色和文字颜色标识。「玻璃」菜单按展开后的尺寸生成折射滤镜，使用与抽屉相同的透光底色。开合时玻璃随菜单平移、缩放，选项单独淡入淡出。选择框和展开的菜单各自响应拖动，松开后各自回弹。多选、可见行数大于 1 的列表及未支持主题化菜单的浏览器沿用原生选项界面。
 
 在「默认分组」用鼠标选择，用空格展开、方向键浏览、Enter 确认、Esc 取消。快速开合观察箭头中途反向，禁用项应无法选中。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/fields.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/fields.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/fields.test.tsx)
 
