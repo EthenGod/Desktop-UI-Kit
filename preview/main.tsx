@@ -144,7 +144,7 @@ function Preview() {
       <ScrollArea label="组件预览" className="catalog-window" persistent>
         <main className="catalog-page">
           <div className="catalog">
-            <header className="catalog-header">
+            <header className={theme === 'graphite-sky' ? 'catalog-header dk-glass-surface' : 'catalog-header'}>
               <div>
                 <h1>Desktop UI Kit</h1>
                 <p>预览排版、表单与浮层。更改仅在本页生效。</p>

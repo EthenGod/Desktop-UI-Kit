@@ -39,6 +39,12 @@ export function mountGlass(root) {
   }
   const owns = (target) =>
     target instanceof Element && target.closest('[data-dk-theme]') === root
+  // Keep the material behind the frame if a very short sheet itself has to scroll.
+  on(root, 'scroll', ({ target }) => {
+    if (owns(target) && target.matches('.dk-dialog[data-variant="sheet"]')) {
+      target.style.setProperty('--dk-sheet-scroll', target.scrollTop + 'px')
+    }
+  }, true)
   let optics, pointer
   const fine = matchMedia('(any-pointer:fine) and (any-hover:hover)')
   const reduced = matchMedia('(prefers-reduced-motion:reduce)')

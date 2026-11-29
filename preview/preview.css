@@ -40,6 +40,10 @@
   border-block-end: 1px solid var(--dk-border);
 }
 
+.catalog-header.dk-glass-surface {
+  padding: 12px clamp(12px, 2vw, 20px);
+}
+
 .catalog-header h1 {
   margin: 0;
   font-size: var(--dk-title);

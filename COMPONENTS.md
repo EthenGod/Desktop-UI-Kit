@@ -131,13 +131,15 @@
 
 `<ScrollArea label="分组列表" persistent>{list}</ScrollArea>` 提供带名称的原生滚动视口。默认最大高度为 10rem，可在容器上设置 `--dk-scroll-max-height`。有溢出时支持滚轮、键盘和拖动滑块。
 
-「默认（新）」和「玻璃」的内嵌滚动区在滚动、移动滑块上的指针或键盘聚焦时显现。传入 `persistent` 可在有溢出时持续显示。「默认」的滚动条持续显示。滚动条淡入和淡出时，内容边距同步过渡。溢出消失后，滑块在淡出期间保留上一帧的位置和尺寸。
+「玻璃」沿用「默认（新）」的滚动条配色和尺寸。两者的内嵌滚动区在滚动、移动滑块上的指针或键盘聚焦时显现。传入 `persistent` 可在有溢出时持续显示。「默认」的滚动条持续显示。滚动条淡入和淡出时，内容边距同步过渡。溢出消失后，滑块在淡出期间保留上一帧的位置和尺寸。
 
 在「列表与加载」拖动滑块。调整窗口直到页面滚动条刚好消失，马上反向调整，观察滑块和内容回中的连续性。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/scroll-area.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/scroll-area.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/scroll-area.test.tsx)
 
 ### Dialog
 
 `<Dialog trigger="打开设置" title="设置" variant="sheet">{form}</Dialog>`。默认 `variant="dialog"` 居中显示，`sheet` 从右侧滑入。`trigger` 是触发按钮的内容。`description`、`actions` 和 `closeLabel` 分别设置说明、附加操作和关闭按钮文字。受控用法传 `open`、`onOpenChange`，非受控初始状态可用 `defaultOpen`。
+
+「玻璃」抽屉的正文和底部操作区共用一层透光背景。普通文案禁选，输入框和可编辑内容支持选择与复制。
 
 弹窗淡入并轻微缩放，抽屉只做平移，进入 250 ms，退出 200 ms。打开时焦点进入浮层，Tab 在其中循环，关闭后回到触发器。在「弹窗与抽屉」分别打开两种外观，进入途中按 Esc，再在矮窗中滚动正文。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/overlays.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/overlays.css) / [交互测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/overlays.test.tsx) / [主题测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/theme.test.tsx)
 

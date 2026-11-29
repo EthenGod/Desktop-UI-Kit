@@ -176,8 +176,6 @@
   --dk-selected: var(--blue-4);
   --dk-menu-selected: var(--dk-accent-bg);
   --dk-menu-shift: -3px;
-  --dk-scroll-ink: var(--slate-8);
-  --dk-scroll-active: var(--dk-accent);
   --dk-font:'Segoe UI Variable Text','Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
   --dk-spring:linear(0,.15 12%,.47 30%,.79 50%,.96 70%,1.008 88%,1);
   --dk-title: 26px;
