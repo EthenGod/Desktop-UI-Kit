@@ -27,7 +27,7 @@
     block-size var(--dk-slide) var(--dk-spring), background-color var(--dk-fast) ease-out;
 }
 .dk-segments label { position: relative; max-width: 100%; min-width: 0; }
-.dk-segments span {
+.dk-segments label > span {
   display: grid;
   place-items: center;
   min-height: 30px;

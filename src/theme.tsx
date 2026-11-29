@@ -1,12 +1,16 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useState,
   useSyncExternalStore,
   type ComponentPropsWithoutRef,
 } from 'react'
 
-export type DesktopTheme = 'gray-blue' | 'slate-indigo' | 'launcher' | 'audio'
+import { GlassMaterial } from './components/glass-surface.js'
+import { mountGlass } from './components/glass-runtime.js'
+
+export type DesktopTheme = 'gray-blue' | 'slate-indigo' | 'graphite-sky' | 'launcher' | 'audio'
 export type ColorMode = 'system' | 'light' | 'dark'
 
 export type ThemeProps = ComponentPropsWithoutRef<'div'> & {
@@ -28,7 +32,11 @@ function systemPrefersDark() {
 }
 
 export function Theme({ theme = 'launcher', mode = 'system', className, children, ...props }: ThemeProps) {
+  const glass = theme === 'graphite-sky'
   const [container, setContainer] = useState<HTMLDivElement | null>(null)
+  useEffect(() => {
+    if (glass && container) return mountGlass(container)
+  }, [container, glass])
   const systemDark = useSyncExternalStore(subscribeToAppearance, systemPrefersDark, () => false)
   const resolved = mode === 'system' ? (systemDark ? 'dark' : 'light') : mode
 
@@ -36,7 +44,7 @@ export function Theme({ theme = 'launcher', mode = 'system', className, children
     <ThemeContainer.Provider value={container}>
       <div {...props} ref={setContainer} className={['dk-theme', resolved, className].filter(Boolean).join(' ')}
         data-dk-theme={theme} data-dk-mode={resolved}>
-        {children}
+        <GlassMaterial.Provider value={glass}>{children}</GlassMaterial.Provider>
       </div>
     </ThemeContainer.Provider>
   )

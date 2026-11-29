@@ -2,17 +2,25 @@
 
 从 `@ethengod/desktop-ui-kit` 导入组件，在应用入口导入一次 `@ethengod/desktop-ui-kit/styles.css`。下面的片段写在 React 组件内，受控值和事件处理函数由调用方提供。安装步骤见 [README](README.md#接入-react-项目)。
 
-在仓库根目录运行 `npm test -- tests/fields.test.tsx` 可以单独验证表单控件。其他组件用各节链接的测试文件替换这个路径。需要观察颜色、布局或动效时，运行 `npm run build:preview`，直接打开 `preview-dist/Desktop-UI-Kit-Preview.html`。页面里的示例组合见 [preview/main.tsx](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/preview/main.tsx)。
+在仓库根目录运行 `npm test -- tests/fields.test.tsx` 可以单独验证表单控件。其他组件的测试文件列在各自小节末尾。需要观察颜色、布局或动效时，运行 `npm run build:preview`，直接打开 `preview-dist/Desktop-UI-Kit-Preview.html`。页面里的示例组合见 [preview/main.tsx](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/preview/main.tsx)。
 
 ## 主题
 
 ### Theme
 
-`<Theme theme="slate-indigo" mode="system">{children}</Theme>` 为一块界面设置配色。默认外观为灰蓝，可选 `gray-blue` 或 `slate-indigo`。`mode` 默认跟随系统，也可固定为 `light` 或 `dark`。
+`<Theme theme="slate-indigo" mode="system">{children}</Theme>` 为一块界面设置配色。`gray-blue`、`slate-indigo`、`graphite-sky` 分别对应「默认（新）」「默认」「玻璃」。省略 `theme` 时使用「默认（新）」。`mode` 默认跟随系统，也可固定为 `light` 或 `dark`。
 
 并排或嵌套放置的主题可以独立切换。弹窗、抽屉和提示跟随最近的主题容器。共用的颜色、圆角、字号和动效时长定义在主题变量中。系统开启「减少动态效果」后，组件直接切换状态。
 
-在预览中切换「组件外观」和「显示模式」，再打开「主题规格」对照浮层配色。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/theme.tsx) / [主题变量](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/theme.css) / [无障碍样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/styles.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/theme.test.tsx)
+在预览中切换「组件」和「显示模式」，再打开「主题规格」对照浮层配色。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/theme.tsx) / [主题变量](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/theme.css) / [无障碍样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/styles.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/theme.test.tsx)
+
+### GlassSurface
+
+`<Theme theme="graphite-sky"><GlassSurface className="sample">{children}</GlassSurface></Theme>` 把内容放在玻璃表面上。可用 `className` 或 `style` 设置内距和尺寸。放在有纹理或色块的背景上时，透过边缘可以看到背景线条弯折，表面上的文字保持清晰。另两套组件显示各自的普通面板。
+
+指针下有一层柔光，进入玻璃表面后会叠加局部高光。按住时高光在 160 ms 内展开，松开后用 260 ms 扩散淡出。表面按下及拖动时会轻微形变，松手回弹。玻璃页签和分段选择的选中层随选项滑动，拖动数值滑杆时滑块随方向轻微倾斜、拉伸，松手复位。键盘沿用各控件的焦点和按键。减少动态效果时保留静态材质，增加对比度或减少透明度时使用实色表面。
+
+在「排版试用」切换「组件」查看样张。表面与选中层在 `src/components/glass-surface.tsx`，折射和指针处理在 `src/components/glass-runtime.js`，样式在 `glass-surface.css`。运行 `npm test -- tests/glass-surface.test.tsx` 检查主题隔离、键盘与表单。实际光照和系统偏好按 HANDOFF.md 在离线预览中验收。
 
 ## 布局
 
@@ -26,7 +34,30 @@
 
 `<SettingRow title="显示说明" description="在列表中显示分组说明。"><Switch label="显示说明" /></SettingRow>` 将文字和操作排在同一行。`description` 可省略，子控件自行提供可访问名称和交互状态。
 
-灰蓝的行高至少为 40 px，岩灰靛蓝至少为 68 px。窄窗允许操作区换行。行内动效由按钮或开关负责。在「设置表单」切换主题，检查说明文字与控件的对齐。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/layout.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/layout.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/layout.test.tsx)
+「默认（新）」的行高至少为 40 px，「默认」为 68 px，「玻璃」为 52 px。窄窗允许操作区换行。行内动效由按钮或开关负责。在「设置表单」切换主题，检查说明文字与控件的对齐。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/layout.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/layout.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/layout.test.tsx)
+
+### Tabs
+
+用页签在同一块区域切换内容。每项提供唯一的 `value`、显示文字 `label` 和面板 `content`。
+
+```tsx
+<Tabs label="排版属性" defaultValue="size" items={[
+  { value: 'size', label: '字号', content: sizeEditor },
+  { value: 'space', label: '间距', content: spacingEditor },
+]} />
+```
+
+传 `value` 和 `onValueChange` 可由外部控制，`null` 表示没有选中页。方向键移动焦点并打开可用页，禁用项可聚焦并读出状态。选中标记随页签移动，新面板淡入。「玻璃」使用覆盖页签的半透明选中层，其余两套使用下划线。切回上一页时保留其中的输入。
+
+在「排版试用」切换字号和字距。实现和样式在 `src/components/tabs.tsx`、`tabs.css`。运行 `npm test -- tests/tabs.test.tsx` 检查键盘、受控值和状态保留。
+
+### Disclosure
+
+`<Disclosure label="详细参数" defaultOpen>{details}</Disclosure>` 适合收起次要内容。默认折叠，传 `open`、`onOpenChange` 可受控，`disabled` 可锁定当前状态。
+
+按 Enter 或空格开合。箭头旋转，面板按内容高度展开或收起。折叠后保留子项的状态，键盘会越过隐藏内容。切换外观也会保留展开状态和未保存的输入。减少动态效果时直接切换。
+
+「玻璃」使用 `details` 和 `summary`。内容按实际高度展开 250 ms、收起 200 ms，中途反向从当前高度继续。可在「查看排版参数」上快速开合。实现和样式在 `src/components/disclosure.tsx`、`disclosure.css`。运行 `npm test -- tests/disclosure.test.tsx` 检查焦点、禁用和受控开合。
 
 ## 操作
 
@@ -56,7 +87,7 @@
 
 `<SelectField label="分组" name="group" value={group} onChange={e => setGroup(e.target.value)}>{options}</SelectField>`。子项使用原生 `option` 或 `optgroup`。非受控单选用 `defaultValue` 设初值，表单重置会恢复初值。受控值由调用方在 `onReset` 中恢复。
 
-支持主题化菜单的浏览器会显示与文本框聚焦相同的外圈。打开和关闭均保持控件尺寸，箭头在 180 ms 内翻转。选中项右侧显示 6 px 主题色圆点。多选、可见行数大于 1 的列表及未支持主题化菜单的浏览器沿用原生选项界面。
+支持主题化菜单的浏览器会显示与文本框聚焦相同的外圈。打开和关闭均保持控件尺寸，箭头在 180 ms 内翻转。选中项以底色和文字颜色标识。「玻璃」菜单按展开后的尺寸生成折射滤镜，使用与抽屉相同的透光底色。开合时玻璃随菜单平移、缩放，选项单独淡入淡出。选择框和展开的菜单各自响应拖动，松开后各自回弹。多选、可见行数大于 1 的列表及未支持主题化菜单的浏览器沿用原生选项界面。
 
 在「默认分组」用鼠标选择，用空格展开、方向键浏览、Enter 确认、Esc 取消。快速开合观察箭头中途反向，禁用项应无法选中。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/fields.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/fields.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/fields.test.tsx)
 
@@ -64,7 +95,15 @@
 
 `<SegmentedControl label="显示模式" options={modes} value={mode} onChange={setMode} />`。`options` 中每项包含唯一的字符串 `value`、显示文字 `label`，可选 `disabled`。`onChange` 直接收到选中值。可用 `name` 指定单选组的表单字段名。
 
-两套主题均为 11 px 外圆角和 8 px 内圆角。常态边框透明，键盘焦点描边为 2 px。选中底色随选项平移，时长 180 ms。在「组件外观」和「显示模式」上分别按方向键，检查每组只保留一个选中项。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/segmented-control.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/segmented-control.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/segmented-control.test.tsx)
+两套默认主题的外圆角为 11 px、内圆角为 8 px，选中层滑动 180 ms。「玻璃」使用 16 px 外圆角和 12 px 内圆角，选中层滑动 250 ms。三套主题都保留 2 px 的键盘焦点描边。在「组件」和「显示模式」上分别按方向键，检查每组只保留一个选中项。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/segmented-control.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/segmented-control.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/segmented-control.test.tsx)
+
+### RangeField
+
+`<RangeField label="字号" name="size" value={size} onValueChange={setSize} min={12} max={32} step={1} unit="px" />` 用于调节单个数值。「玻璃」的 `src/components/glass-range.tsx` 使用原生范围输入、填充轨道和 42 × 28 px 滑块。拖动时滑块连续移动，读数按步长取整。默认范围为 0 至 100，步长为 1。自定义范围时使 `min < max`，`step` 为正数。可选单位同时用于可见读数和辅助技术读值。
+
+拖动时填充和滑块跟随指针，按方向键逐步调整，Home 和 End 跳到端点。按下时滑块出现外圈，键盘操作保留焦点描边。表单通过 `name` 提交数值，重置时由调用方恢复受控值。`disabled` 会禁用操作并从提交数据中排除该字段。
+
+在「排版试用」拖动滑块或用方向键改变样张。实现和样式在 `src/components/range-field.tsx`、`range-field.css`。运行 `npm test -- tests/range-field.test.tsx` 检查读数、步长、端点及表单行为。
 
 ## 反馈
 
@@ -92,13 +131,15 @@
 
 `<ScrollArea label="分组列表" persistent>{list}</ScrollArea>` 提供带名称的原生滚动视口。默认最大高度为 10rem，可在容器上设置 `--dk-scroll-max-height`。有溢出时支持滚轮、键盘和拖动滑块。
 
-灰蓝内嵌滚动区在滚动、移动滑块上的指针或键盘聚焦时显现。传入 `persistent` 可在有溢出时持续显示。岩灰靛蓝默认持续显示。滚动条淡入和淡出时，内容边距同步过渡。溢出消失后，滑块在淡出期间保留上一帧的位置和尺寸。
+「玻璃」沿用「默认（新）」的滚动条配色和尺寸。两者的内嵌滚动区在滚动、移动滑块上的指针或键盘聚焦时显现。传入 `persistent` 可在有溢出时持续显示。「默认」的滚动条持续显示。滚动条淡入和淡出时，内容边距同步过渡。溢出消失后，滑块在淡出期间保留上一帧的位置和尺寸。
 
 在「列表与加载」拖动滑块。调整窗口直到页面滚动条刚好消失，马上反向调整，观察滑块和内容回中的连续性。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/scroll-area.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/scroll-area.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/scroll-area.test.tsx)
 
 ### Dialog
 
 `<Dialog trigger="打开设置" title="设置" variant="sheet">{form}</Dialog>`。默认 `variant="dialog"` 居中显示，`sheet` 从右侧滑入。`trigger` 是触发按钮的内容。`description`、`actions` 和 `closeLabel` 分别设置说明、附加操作和关闭按钮文字。受控用法传 `open`、`onOpenChange`，非受控初始状态可用 `defaultOpen`。
+
+「玻璃」抽屉以四角圆框浮在窗口右侧，四周保留间距。正文和底部操作区共用一层透光背景。普通文案禁选，输入框和可编辑内容支持选择与复制。
 
 弹窗淡入并轻微缩放，抽屉只做平移，进入 250 ms，退出 200 ms。打开时焦点进入浮层，Tab 在其中循环，关闭后回到触发器。在「弹窗与抽屉」分别打开两种外观，进入途中按 Esc，再在矮窗中滚动正文。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/overlays.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/overlays.css) / [交互测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/overlays.test.tsx) / [主题测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/theme.test.tsx)
 

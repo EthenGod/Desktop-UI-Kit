@@ -13,12 +13,13 @@ coverage/
 /playwright-report/
 /.playwright-cli/
 
-# output/ 存放本地验收资料，保留 README 展示的两张截图
+# output/ 存放本地验收资料，保留项目文档引用的主题截图
 /output/*
 !/output/playwright/
 /output/playwright/*
 !/output/playwright/gray-blue-light.png
 !/output/playwright/slate-indigo-dark-narrow.png
+!/output/playwright/graphite-sky-dark.png
 
 # 本地环境变量和配置示例
 .env

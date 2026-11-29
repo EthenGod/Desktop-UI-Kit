@@ -61,7 +61,7 @@ export function DisplaySettings({ showDetails, onShowDetailsChange }: Props) {
 }
 ```
 
-`Theme` 包住试点区域即可。灰蓝用 `gray-blue`，岩灰靛蓝用 `slate-indigo`。`mode="system"` 跟随系统，固定明暗可设为 `light` 或 `dark`。
+`Theme` 包住试点区域即可。「默认（新）」用 `gray-blue`，「默认」用 `slate-indigo`，「玻璃」用 `graphite-sky`。`mode="system"` 跟随系统，固定明暗可设为 `light` 或 `dark`。
 
 | 页面已有内容 | 接入时如何保留行为 |
 | --- | --- |
@@ -72,7 +72,7 @@ export function DisplaySettings({ showDetails, onShowDetailsChange }: Props) {
 ## 可直接交给 AI 的提示词
 
 ```text
-组件库在【组件库路径】，目标项目在【目标项目路径】。请先在【页面路径】接入 Desktop UI Kit，使用【gray-blue 或 slate-indigo】，明暗跟随系统。
+组件库在【组件库路径】，目标项目在【目标项目路径】。请先在【页面路径】接入 Desktop UI Kit，使用【gray-blue、slate-indigo 或 graphite-sky】，明暗跟随系统。
 先读两个仓库的项目说明，核对库的公共导出、目标项目的 React 版本、样式入口和这页现有的状态及测试。
 按库的 README 用 npm pack 打包，在目标项目安装 tar 包。从包名导入组件，在入口导入一次 styles.css，用 Theme 包住试点区域。
 复用匹配的组件和内置动效。保留现有文案、字段名、数据流、校验、保存和失败处理，沿用页面原有的事件回调。

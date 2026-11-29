@@ -24,9 +24,9 @@
   background: white;
   box-shadow: 0 1px 2px #0003;
   transform: translateX(var(--dk-thumb-x, 0px)) scaleX(var(--dk-thumb-scale, 1));
-  transition: transform var(--dk-fast) var(--dk-spring);
+  transition: transform var(--dk-fast) var(--dk-spring), background-color var(--dk-fast) ease-out;
 }
-.dk-switch[data-checked] .dk-thumb { --dk-thumb-x: 14px; }
+.dk-switch[data-checked] .dk-thumb { --dk-thumb-x: 14px; background: var(--dk-switch-checked-ink); }
 .dk-switch:dir(rtl)[data-checked] .dk-thumb { --dk-thumb-x: -14px; }
 .dk-switch:active:not([data-disabled]) .dk-thumb { --dk-thumb-scale: var(--dk-thumb-press); }
 .dk-switch[data-disabled] { opacity: .45; cursor: default; }

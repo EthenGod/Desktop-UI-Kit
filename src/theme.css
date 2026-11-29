@@ -46,6 +46,7 @@
   --dk-switch-on: var(--blue-9);
   --dk-switch-on-hover: var(--blue-10);
   --dk-thumb-press: 1.12;
+  --dk-switch-checked-ink: white;
   --dk-selected: var(--gray-5);
   --dk-menu-selected: var(--gray-3);
   --dk-menu-item-size: var(--dk-body);
@@ -138,7 +139,6 @@
   --dk-input-ring-width: 0px;
   --dk-input-outline-width: 2px;
 
-  --dk-title: 20px;
   --dk-row-height: 68px;
   --dk-row-padding: 16px;
   --dk-row-inset: 20px;
@@ -148,7 +148,49 @@
   --dk-spring: linear(0, .18 10%, .55 25%, .83 45%, .97 65%, 1.015 82%, 1);
 }
 
-:where(.dk-theme, .dk-button, .dk-section, .dk-row, .dk-field, .dk-segmented,
+:where([data-dk-theme="graphite-sky"]) {
+  --dk-bg:#fcfcfd;
+  --dk-surface:#fff;
+  --dk-subtle: var(--slate-3);
+  --dk-hover: var(--slate-4);
+  --dk-border: var(--slate-6);
+  --dk-control-border: var(--slate-7);
+  --dk-hover-border: var(--slate-8);
+  --dk-contrast-border: var(--slate-9);
+  --dk-text: var(--slate-12);
+  --dk-muted: var(--slate-11);
+  --dk-accent:#0d74ce;
+  --dk-accent-bg: var(--blue-3);
+  --dk-accent-border: var(--blue-7);
+  --dk-solid:#0d74ce;
+  --dk-solid-ink:white;
+  --dk-solid-hover:#0b68ba;
+  --dk-focus: var(--dk-accent);
+  --dk-input-bg: var(--dk-bg);
+  --dk-switch-off: var(--slate-8);
+  --dk-switch-off-hover: var(--slate-9);
+  --dk-switch-on: var(--dk-solid);
+  --dk-switch-on-hover: var(--dk-solid-hover);
+  --dk-switch-checked-ink: var(--dk-solid-ink);
+  --dk-selected: var(--blue-4);
+  --dk-menu-selected: var(--dk-accent-bg);
+  --dk-menu-shift: -3px;
+  --dk-font:'Segoe UI Variable Text','Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  --dk-spring:linear(0,.15 12%,.47 30%,.79 50%,.96 70%,1.008 88%,1);
+  --dk-title: 26px;
+  --dk-radius: 12px;
+  --dk-panel-radius: 16px;
+  --dk-control-height: 40px;
+  --dk-row-height: 52px;
+  --dk-row-padding: 12px;
+  --dk-row-divider: 1px;
+}
+
+:where([data-dk-theme="graphite-sky"][data-dk-mode="dark"]) {
+  --dk-bg:#111113; --dk-surface:#18191b; --dk-accent:#70b8ff;
+}
+
+:where(.dk-theme, .dk-tabs, .dk-range, .dk-disclosure, .dk-button, .dk-section, .dk-row, .dk-field, .dk-segmented,
   .dk-badge, .dk-notice, .dk-scroll, .dk-dialog, .dk-tooltip) {
   color: var(--dk-text);
   font: var(--dk-body)/1.5 var(--dk-font);

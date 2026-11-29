@@ -1,8 +1,8 @@
 # Desktop UI Kit
 
-用于桌面设置页的 React 组件库。按钮、设置行、表单和浮层提供灰蓝与岩灰靛蓝两套外观，均可跟随系统切换明暗模式。
+用于桌面设置页的 React 组件库。提供「默认（新）」「默认」「玻璃」三套外观，均可跟随系统切换明暗模式。
 
-[组件手册](COMPONENTS.md)整理了 14 个公共组件的用法、状态、动效和测试入口。维护项目时可从[项目地图](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/PROJECT_MAP.md)查找对应文件。
+[组件手册](COMPONENTS.md)整理了 18 个公共组件的用法、状态、动效和测试入口。维护项目时可从[项目地图](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/PROJECT_MAP.md)查找对应文件。
 
 ## 本地预览
 
@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-打开终端显示的本地地址。预览里的设置只保存在当前页面内。
+打开终端显示的本地地址。预览从「玻璃」开始。样张的边缘会折射背后的条纹，移动或按下指针可以观察高光。在「排版试用」切换页签、拖动滑杆或展开参数，更改仅在本页生效。
 
 ## 接入 React 项目
 
@@ -49,23 +49,23 @@ export function Preferences() {
 }
 ```
 
-`theme` 可选 `gray-blue`（默认外观，灰蓝）和 `slate-indigo`（岩灰靛蓝）。`mode` 支持 `system`（默认）、`light` 和 `dark`。同一页面可以并排放置不同主题。自定义内容可使用 `--dk-surface`、`--dk-text`、`--dk-muted`、`--dk-border` 和 `--dk-accent` 与当前主题配色一致。
+预览选项「默认（新）」「默认」「玻璃」依次对应 `gray-blue`、`slate-indigo`、`graphite-sky`。省略 `theme` 时使用「默认（新）」。`mode` 支持 `system`（默认）、`light` 和 `dark`。同一页面可以并排放置不同主题。自定义内容可使用 `--dk-surface`、`--dk-text`、`--dk-muted`、`--dk-border` 和 `--dk-accent` 与当前主题配色一致。
 
-| | 灰蓝 | 岩灰靛蓝 |
-| --- | --- | --- |
-| 配色 | Gray 中性色、Blue 11 主按钮、Blue 9 开关 | Slate 中性色、Indigo 9 主按钮和开关 |
-| 设置行 | 最小高度 40px，上下内距 8px | 最小高度 68px，上下内距 16px |
-| 窗口标题 | 24px | 20px |
+| | 默认（新） | 默认 | 玻璃 |
+| --- | --- | --- | --- |
+| 配色 | Gray 中性色、Blue 11 主按钮、Blue 9 开关 | Slate 中性色、Indigo 9 主按钮和开关 | Slate 中性色、蓝色操作控件和半透明折射表面 |
+| 设置行 | 最小高度 40px，上下内距 8px | 最小高度 68px，上下内距 16px | 最小高度 52px，上下内距 12px |
+| 窗口标题 | 24px | 24px | 26px |
 
-两套外观共享 14 px 正文、12 px 辅文和 36×22 px 开关，均可使用居中对话框或贴边抽屉。按钮状态过渡为 150 ms，抽屉进入为 250 ms、退出为 200 ms，均响应系统的减少动态效果设置。[灰蓝浅色预览（1100px）](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/output/playwright/gray-blue-light.png) / [岩灰靛蓝深色下拉菜单（320px）](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/output/playwright/slate-indigo-dark-narrow.png)
+三套外观共享 14 px 正文、12 px 辅文和 36×22 px 开关，均可使用居中对话框或右侧抽屉。「玻璃」抽屉以四角圆框悬浮，另外两套贴边显示。前两套按钮状态过渡为 150 ms，抽屉进入为 250 ms、退出为 200 ms，均响应系统的减少动态效果设置。[默认（新）浅色预览（1100px）](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/output/playwright/gray-blue-light.png) / [默认深色下拉菜单（320px）](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/output/playwright/slate-indigo-dark-narrow.png)
 
 ## 组件速查
 
 | 用途 | 组件 |
 | --- | --- |
-| 主题与布局 | [Theme](COMPONENTS.md#theme)、[Panel](COMPONENTS.md#panel)、[SettingRow](COMPONENTS.md#settingrow) |
+| 主题与布局 | [Theme](COMPONENTS.md#theme)、[GlassSurface](COMPONENTS.md#glasssurface)、[Panel](COMPONENTS.md#panel)、[SettingRow](COMPONENTS.md#settingrow)、[Tabs](COMPONENTS.md#tabs)、[Disclosure](COMPONENTS.md#disclosure) |
 | 操作 | [Button](COMPONENTS.md#button)、[Switch](COMPONENTS.md#switch) |
-| 表单 | [TextField](COMPONENTS.md#textfield)、[SelectField](COMPONENTS.md#selectfield)、[SegmentedControl](COMPONENTS.md#segmentedcontrol) |
+| 表单 | [TextField](COMPONENTS.md#textfield)、[SelectField](COMPONENTS.md#selectfield)、[SegmentedControl](COMPONENTS.md#segmentedcontrol)、[RangeField](COMPONENTS.md#rangefield) |
 | 反馈 | [Badge](COMPONENTS.md#badge)、[Notice](COMPONENTS.md#notice)、[Skeleton](COMPONENTS.md#skeleton) |
 | 滚动与浮层 | [ScrollArea](COMPONENTS.md#scrollarea)、[Dialog](COMPONENTS.md#dialog)、[Tooltip](COMPONENTS.md#tooltip) |
 
