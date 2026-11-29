@@ -8,7 +8,6 @@ import {
 } from 'react'
 
 import { GlassMaterial } from './components/glass-surface.js'
-
 import { mountGlass } from './components/glass-runtime.js'
 
 export type DesktopTheme = 'gray-blue' | 'slate-indigo' | 'graphite-sky' | 'launcher' | 'audio'
@@ -32,7 +31,7 @@ function systemPrefersDark() {
   return window.matchMedia?.(darkQuery).matches ?? false
 }
 
-export function Theme({ theme = 'launcher', mode = 'system', className, children, style, ...props }: ThemeProps) {
+export function Theme({ theme = 'launcher', mode = 'system', className, children, ...props }: ThemeProps) {
   const glass = theme === 'graphite-sky'
   const [container, setContainer] = useState<HTMLDivElement | null>(null)
   useEffect(() => {
@@ -44,7 +43,7 @@ export function Theme({ theme = 'launcher', mode = 'system', className, children
   return (
     <ThemeContainer.Provider value={container}>
       <div {...props} ref={setContainer} className={['dk-theme', resolved, className].filter(Boolean).join(' ')}
-        data-dk-theme={theme} data-dk-mode={resolved} style={style}>
+        data-dk-theme={theme} data-dk-mode={resolved}>
         <GlassMaterial.Provider value={glass}>{children}</GlassMaterial.Provider>
       </div>
     </ThemeContainer.Provider>

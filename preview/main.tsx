@@ -176,7 +176,9 @@ function Preview() {
                     <Dialog trigger="打开抽屉" variant="sheet" title="主题规格"
                       description={appearance.label}>
                       <dl className="catalog-details">
-                        <div><dt>正文字体</dt><dd>Segoe UI / Microsoft YaHei UI</dd></div>
+                        <div><dt>正文字体</dt><dd>{theme === 'graphite-sky'
+                          ? 'Segoe UI Variable Text / Segoe UI / PingFang SC / Microsoft YaHei'
+                          : 'Segoe UI / Microsoft YaHei UI'}</dd></div>
                         <div><dt>标题 / 正文 / 辅文</dt><dd>{appearance.titleSize} / 14 / 12 px</dd></div>
                         <div><dt>设置行最小高度</dt><dd>{appearance.rowHeight} px</dd></div>
                         <div><dt>控件 / 面板圆角</dt><dd>{appearance.radii} px</dd></div>

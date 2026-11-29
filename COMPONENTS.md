@@ -55,7 +55,7 @@
 
 `<Disclosure label="详细参数" defaultOpen>{details}</Disclosure>` 适合收起次要内容。默认折叠，传 `open`、`onOpenChange` 可受控，`disabled` 可锁定当前状态。
 
-按 Enter 或空格开合。箭头旋转，面板按内容高度展开或收起。折叠后保留子项的状态，键盘会越过隐藏内容。减少动态效果时直接切换。
+按 Enter 或空格开合。箭头旋转，面板按内容高度展开或收起。折叠后保留子项的状态，键盘会越过隐藏内容。切换外观也会保留展开状态和未保存的输入。减少动态效果时直接切换。
 
 「玻璃」使用 `details` 和 `summary`。内容按实际高度展开 250 ms、收起 200 ms，中途反向从当前高度继续。可在「查看排版参数」上快速开合。实现和样式在 `src/components/disclosure.tsx`、`disclosure.css`。运行 `npm test -- tests/disclosure.test.tsx` 检查焦点、禁用和受控开合。
 
@@ -95,7 +95,7 @@
 
 `<SegmentedControl label="显示模式" options={modes} value={mode} onChange={setMode} />`。`options` 中每项包含唯一的字符串 `value`、显示文字 `label`，可选 `disabled`。`onChange` 直接收到选中值。可用 `name` 指定单选组的表单字段名。
 
-三套主题均为 11 px 外圆角和 8 px 内圆角。常态边框透明，键盘焦点描边为 2 px。选中底色随选项平移，时长 180 ms。在「组件」和「显示模式」上分别按方向键，检查每组只保留一个选中项。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/segmented-control.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/segmented-control.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/segmented-control.test.tsx)
+两套默认主题的外圆角为 11 px、内圆角为 8 px，选中层滑动 180 ms。「玻璃」使用 16 px 外圆角和 12 px 内圆角，选中层滑动 250 ms。三套主题都保留 2 px 的键盘焦点描边。在「组件」和「显示模式」上分别按方向键，检查每组只保留一个选中项。[实现](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/segmented-control.tsx) / [样式](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/src/components/segmented-control.css) / [测试](https://github.com/EthenGod/Desktop-UI-Kit/blob/main/tests/segmented-control.test.tsx)
 
 ### RangeField
 
